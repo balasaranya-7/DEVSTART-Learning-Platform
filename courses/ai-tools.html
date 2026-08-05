@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Developer Tools - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🤖 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">AI Modules</div>
+            <ul class="sidebar-menu">
+               <li><a href="#intro">1. Introduction to AI Tools</a></li>
+<li><a href="#coding-assistants">2. AI Coding Assistants</a></li>
+<li><a href="#code-editors">3. AI Code Editors</a></li>
+<li><a href="#website-generators">4. AI Website & UI Generators</a></li>
+<li><a href="#research-tools">5. AI Search & Research Tools</a></li>
+<li><a href="#testing-tools">6. AI Testing & Debugging Tools</a></li>
+<li><a href="#design-tools">7. AI Design Tools</a></li>
+<li><a href="#prompt-engineering">8. Best Practices & Prompt Engineering</a></li>
+<li><a href="#future">9. Future of AI in Software Development</a></li>
+<li><a href="#quiz">10. Quiz: Test Your AI Tools Knowledge</a></li>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Advanced</span>
+                <h1>AI Developer Workflows</h1>
+                <p>Supercharge coding productivity with Cursor, Windsurf, Copilot, ChatGPT, and Claude.</p>
+            </section>
+    <main class="content-container">
+
+    <!-- 1. Introduction to AI Tools -->
+    <section id="intro">
+        <h2>1. Introduction to AI Tools</h2>
+        <p><strong>Artificial Intelligence in Software Engineering</strong> has evolved from simple autocomplete suggestions into generative AI assistants and autonomous coding agents capable of writing, refactoring, and debugging full-stack software.</p>
+        
+        <ul>
+            <li><strong>Evolution from Traditional IDEs:</strong> Traditional IDEs used basic syntax highlighting and static autocomplete (like IntelliSense). Modern AI tools understand natural language, repository-wide context, and architectural patterns.</li>
+            <li><strong>Impact on the SDLC:</strong> AI tools accelerate every phase of the Software Development Life Cycle—from initial prototyping and UI generation to automated test writing, code reviews, and documentation.</li>
+            <li><strong>Reduced Context Switching:</strong> Instead of leaving your editor to search documentation or debug stack traces on Google and Stack Overflow, AI tools deliver context-aware solutions directly inside your workspace.</li>
+        </ul>
+    </section>
+
+    <!-- 2. AI Coding Assistants -->
+    <section id="coding-assistants">
+        <h2>2. AI Coding Assistants</h2>
+        <p>AI coding assistants act as intelligent pair programmers, generating functions, explaining complex logic, and answering technical questions.</p>
+
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th>Assistant</th>
+                    <th>Developer</th>
+                    <th>Core Strengths</th>
+                    <th>Best Used For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>GitHub Copilot</strong></td>
+                    <td>GitHub / OpenAI</td>
+                    <td>Real-time inline tab-completions, repository indexing, PR summary creation.</td>
+                    <td>Daily inline coding directly inside VS Code, Neovim, or JetBrains.</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude</strong></td>
+                    <td>Anthropic</td>
+                    <td>Massive context windows, superior logical reasoning, clean code output.</td>
+                    <td>Complex refactoring, architectural planning, and processing large files.</td>
+                </tr>
+                <tr>
+                    <td><strong>ChatGPT</strong></td>
+                    <td>OpenAI</td>
+                    <td>Versatile problem solving, custom GPTs, multimodal vision analysis.</td>
+                    <td>Concept learning, algorithm design, debugging error screenshots.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini</strong></td>
+                    <td>Google</td>
+                    <td>1M+ token context window, deep Google Cloud integration, multimodal inputs.</td>
+                    <td>Analyzing whole repositories at once and Google Cloud deployment scripts.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 3. AI Code Editors -->
+    <section id="code-editors">
+        <h2>3. AI Code Editors</h2>
+        <p>Next-generation code editors build AI directly into the core editor architecture rather than relying on basic plugin extensions.</p>
+
+        <ul>
+            <li><strong>Cursor:</strong> A popular fork of VS Code built from the ground up for AI pair programming. Features include full-codebase indexing (via embeddings), inline editing across multiple files using <code>Cmd + K</code>, and terminal command generation.</li>
+            <li><strong>Windsurf (Codeium):</strong> Features an intelligent agent named "Cascade" that maintains deep context awareness, tracks developer intent across workflow steps, and autonomously executes terminal commands and edits code.</li>
+            <li><strong>Continue.dev:</strong> An open-source AI extension framework for VS Code and JetBrains that allows developers to connect local LLMs (like Ollama / Llama 3) or self-hosted models for complete offline data privacy.</li>
+        </ul>
+    </section>
+
+    <!-- 4. AI Website & UI Generators -->
+    <section id="website-generators">
+        <h2>4. AI Website &amp; UI Generators</h2>
+        <p>AI UI tools turn natural language prompts or visual sketches into production-ready frontend components and full applications.</p>
+
+        <ul>
+            <li><strong>v0 (Vercel):</strong> Generates responsive React components styled with Tailwind CSS and Shadcn UI. Developers can prompt for UI elements, preview them live, and copy the clean source code directly into their projects.</li>
+            <li><strong>Bolt.new (StackBlitz):</strong> Executes an entire Node.js full-stack development environment right in the browser using WebContainers. It generates code, installs npm packages, runs dev servers, and fixes runtime errors autonomously.</li>
+            <li><strong>Lovable:</strong> A full-stack web application builder that generates clean React and Supabase code, allowing developers to go from idea to deployed application in minutes.</li>
+        </ul>
+    </section>
+
+    <!-- 5. AI Search & Research Tools -->
+    <section id="research-tools">
+        <h2>5. AI Search &amp; Research Tools</h2>
+        <p>Developer-focused search engines replace traditional web searches by providing concise, conversational answers backed by real-time web citations.</p>
+
+        <h3>Key Tools Comparison</h3>
+        <ul>
+            <li><strong>Perplexity AI:</strong> An AI-powered search engine that scans the live web, documentation, and technical forums to deliver concise summaries with cited source links.</li>
+            <li><strong>Phind:</strong> An AI search engine optimized specifically for developers. It synthesizes official technical documentation, API guides, and code examples into detailed, copy-pasteable answers.</li>
+        </ul>
+    </section>
+
+    <!-- 6. AI Testing & Debugging Tools -->
+    <section id="testing-tools">
+        <h2>6. AI Testing &amp; Debugging Tools</h2>
+        <p>Automating tests and diagnosing bugs are two of the highest-value applications for AI in software engineering.</p>
+
+        <ul>
+            <li><strong>Blackbox AI:</strong> Offers real-time code analysis, automatic unit test suite generation (Jest, PyTest), and visual code extraction from videos or screenshots.</li>
+            <li><strong>Codeium:</strong> A free, high-speed code completion engine equipped with automated unit test generation, security vulnerability scanning, and code refactoring.</li>
+            <li><strong>Pieces for Developers:</strong> An AI-powered code snippet management tool that saves code snippets, tracks workflow context, and offers an offline copilot for contextual debugging.</li>
+        </ul>
+    </section>
+
+    <!-- 7. AI Design Tools -->
+    <section id="design-tools">
+        <h2>7. AI Design Tools</h2>
+        <p>AI tools bridge the gap between design teams and developers by accelerating wireframing, component generation, and asset production.</p>
+
+        <ul>
+            <li><strong>Figma AI:</strong> Features prompt-based layout generation, automated text copy generation, intelligent layer auto-renaming, and instant component variations inside Figma design files.</li>
+            <li><strong>Canva AI:</strong> Provides magic design suites, automated brand kit generation, background removal, and instant design exports for quick app banners, landing page assets, and presentation decks.</li>
+        </ul>
+    </section>
+
+    <!-- 8. Best Practices & Prompt Engineering -->
+    <section id="prompt-engineering">
+        <h2>8. Best Practices &amp; Prompt Engineering</h2>
+        <p>Writing high-quality prompts yields significantly better code from AI models while minimizing hallucinations and syntax errors.</p>
+
+        <h3>Effective Coding Prompt Structure</h3>
+        <pre><code>[ROLE]: You are an expert Senior Full-Stack React & TypeScript Engineer.
+[TASK]: Create a reusable user profile card component using Tailwind CSS.
+[STACK]: React (Next.js App Router), TypeScript, Tailwind CSS, Lucide Icons.
+[CONSTRAINTS]:
+- Do not use external UI libraries other than Lucide Icons.
+- Must be fully responsive (mobile-first).
+- Include TypeScript interfaces for all props.
+- Handle loading and error fallback states cleanly.</code></pre>
+
+        <h3>Core Principles for Developers</h3>
+        <ul>
+            <li><strong>Provide Context:</strong> Give the LLM exact framework versions, database schemas, and existing code interfaces.</li>
+            <li><strong>Iterative Development:</strong> Break down large features into smaller, manageable requests instead of asking for a full application at once.</li>
+            <li><strong>Audit &amp; Verify Code:</strong> Never deploy AI-generated code directly to production without running tests, checking edge cases, and conducting security code reviews.</li>
+        </ul>
+    </section>
+
+    <!-- 9. Future of AI in Software Development -->
+    <section id="future">
+        <h2>9. Future of AI in Software Development</h2>
+        <p>The role of software engineers is shifting from typing manual syntax to acting as system architects, code reviewers, and AI orchestrators.</p>
+
+        <ul>
+            <li><strong>Autonomous AI Agents:</strong> AI is moving from passive autocomplete toward fully autonomous agents that can read GitHub issues, create branches, run local unit test suites, and submit pull requests independently.</li>
+            <li><strong>Shift in Skillsets:</strong> Critical thinking, software architecture, security auditing, and domain logic knowledge will become far more valuable than memorizing syntax routines.</li>
+            <li><strong>Ethical &amp; Security Considerations:</strong> Developers must stay vigilant regarding intellectual property, open-source license compliance, data privacy, and preventing AI-generated security vulnerabilities.</li>
+        </ul>
+    </section>
+
+    <!-- 10. Quiz: Test Your AI Tools Knowledge -->
+    <section id="quiz">
+        <h2>10. Quiz: Test Your AI Tools Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which AI editor feature in Cursor allows developers to make multi-file context-aware code edits?</strong><br>
+                <em>Answer:</em> Repository-wide code indexing combined with inline editing (e.g., using <code>Cmd + K</code> or <code>Cmd + I</code>).
+            </li>
+            <br>
+            <li>
+                <strong>How does Bolt.new manage to run Node.js, install npm packages, and execute dev servers entirely inside a web browser?</strong><br>
+                <em>Answer:</em> It utilizes WebContainers (browser-based WebAssembly micro-operating environments).
+            </li>
+            <br>
+            <li>
+                <strong>Why is it crucial to provide explicit constraints and stack specifications when prompting an AI coding model?</strong><br>
+                <em>Answer:</em> It prevents the AI from using incompatible package versions, hallucinating missing dependencies, or writing unoptimized code that breaks existing project standards.
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🍃 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Mongo Modules</div>
+            <ul class="sidebar-menu">
+        <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to MongoDB</a></li>
+    <li><a href="#installation">2. Installation & MongoDB Atlas</a></li>
+    <li><a href="#crud">3. CRUD Operations</a></li>
+    <li><a href="#queries">4. Query Operators</a></li>
+    <li><a href="#schema">5. Introduction to Mongoose</a></li>
+    <li><a href="#models">6. Schemas & Models</a></li>
+    <li><a href="#validation">7. Validation</a></li>
+    <li><a href="#relationships">8. Relationships & Populate</a></li>
+    <li><a href="#aggregation">9. Aggregation Pipeline</a></li>
+    <li><a href="#project">10. Mini Project</a></li>
+    <li><a href="#interview">11. Interview Questions</a></li>
+    <li><a href="#quiz">12. Quiz</a></li>
+</ul>                
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>MongoDB & Mongoose</h1>
+                <p>Work with JSON document structures, database collections, and Object Data Modeling (ODM).</p>
+            </section>
+            <main class="content-container">
+
+    <!-- 1. Introduction to MongoDB -->
+    <section id="intro">
+        <h2>1. Introduction to MongoDB</h2>
+        <p>MongoDB is a popular open-source, document-oriented NoSQL database designed for high performance, high availability, and easy scalability.</p>
+        <ul>
+            <li><strong>Document Store:</strong> Data is stored in flexible, JSON-like documents (BSON format under the hood) rather than rigid tables and rows.</li>
+            <li><strong>Dynamic Schema:</strong> Documents in the same collection do not need to have the same set of fields, making schema evolution seamless.</li>
+            <li><strong>Scalability:</strong> Built-in support for horizontal scaling through sharding and high availability using replica sets.</li>
+            <li><strong>Key Terms Comparison:</strong> Database = Database, Table = <em>Collection</em>, Row = <em>Document</em>, Column = <em>Field</em>.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Installation & MongoDB Atlas -->
+    <section id="installation">
+        <h2>2. Installation &amp; MongoDB Atlas</h2>
+        <p>You can run MongoDB locally using MongoDB Community Server or use <strong>MongoDB Atlas</strong>, a fully managed cloud database service.</p>
+
+        <pre><code># Running MongoDB using Docker locally
+docker run -d --name mongodb -p 27017:27017 mongo:latest
+
+# Connecting via MongoDB Shell (mongosh)
+mongosh "mongodb://localhost:27017"
+
+# Connection String Format for MongoDB Atlas (Cloud)
+# mongodb+srv://&lt;username&gt;:&lt;password&gt;@cluster0.example.mongodb.net/myDatabase</code></pre>
+    </section>
+
+    <!-- 3. CRUD Operations -->
+    <section id="crud">
+        <h2>3. CRUD Operations</h2>
+        <p>Fundamental database operations executed directly via the MongoDB shell (<code>mongosh</code>) or drivers.</p>
+
+        <pre><code>// CREATE: Insert documents
+db.users.insertOne({ name: "Alice", email: "alice@example.com", age: 25 });
+db.users.insertMany([
+    { name: "Bob", age: 30 },
+    { name: "Charlie", age: 22 }
+]);
+
+// READ: Query documents
+db.users.find({ age: { $gte: 25 } });
+
+// UPDATE: Modify documents
+db.users.updateOne(
+    { name: "Alice" },
+    { $set: { age: 26, role: "Admin" } }
+);
+
+// DELETE: Remove documents
+db.users.deleteOne({ name: "Charlie" });</code></pre>
+    </section>
+
+    <!-- 4. Query Operators -->
+    <section id="queries">
+        <h2>4. Query Operators</h2>
+        <p>MongoDB offers rich operators to filter, evaluate, and update complex data structures.</p>
+
+        <h3>Comparison &amp; Logical Operators</h3>
+        <pre><code>// Comparison: $gt, $gte, $lt, $lte, $ne, $in
+db.products.find({ price: { $gte: 50, $lte: 200 } });
+db.products.find({ category: { $in: ["Electronics", "Books"] } });
+
+// Logical: $and, $or, $not, $nor
+db.products.find({
+    $or: [
+        { category: "Electronics" },
+        { stock: { $gt: 100 } }
+    ]
+});</code></pre>
+    </section>
+
+    <!-- 5. Introduction to Mongoose -->
+    <section id="schema">
+        <h2>5. Introduction to Mongoose</h2>
+        <p>Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js. It manages relationships between data, provides schema validation, and translates between code objects and database documents.</p>
+
+        <pre><code># Install Mongoose in Node.js project
+npm install mongoose</code></pre>
+
+        <pre><code>const mongoose = require('mongoose');
+
+// Establish database connection
+mongoose.connect('mongodb://127.0.0.1:27017/my_app')
+    .then(() =&gt; console.log('MongoDB Connected via Mongoose'))
+    .catch(err =&gt; console.error('Connection Error:', err));</code></pre>
+    </section>
+
+    <!-- 6. Schemas & Models -->
+    <section id="models">
+        <h2>6. Schemas &amp; Models</h2>
+        <p>A <strong>Schema</strong> defines the structure of documents, while a <strong>Model</strong> provides an interface to query and update the database.</p>
+
+        <pre><code>const mongoose = require('mongoose');
+
+// Define Schema
+const userSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    age: { type: Number, default: 18 },
+    createdAt: { type: Date, default: Date.now }
+});
+
+// Create Model (maps to 'users' collection automatically)
+const User = mongoose.model('User', userSchema);
+
+module.exports = User;</code></pre>
+    </section>
+
+    <!-- 7. Validation -->
+    <section id="validation">
+        <h2>7. Validation</h2>
+        <p>Mongoose includes built-in validators for enforcing data integrity at the application layer before writing to the database.</p>
+
+        <pre><code>const productSchema = new mongoose.Schema({
+    title: { 
+        type: String, 
+        required: [true, 'Product title is mandatory'],
+        trim: true,
+        minlength: [3, 'Title must be at least 3 characters']
+    },
+    price: { 
+        type: Number, 
+        min: [0, 'Price cannot be negative'] 
+    },
+    category: {
+        type: String,
+        enum: ['Electronics', 'Clothing', 'Home', 'Books'] // Allowed values
+    }
+});</code></pre>
+    </section>
+
+    <!-- 8. Relationships & Populate -->
+    <section id="relationships">
+        <h2>8. Relationships &amp; Populate</h2>
+        <p>MongoDB models relationships either by embedding documents or by storing references (ObjectIds) to other collections, populated using <code>.populate()</code>.</p>
+
+        <pre><code>// Define Author Reference in Post Schema
+const postSchema = new mongoose.Schema({
+    title: String,
+    content: String,
+    author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+});
+
+const Post = mongoose.model('Post', postSchema);
+
+// Query with Populate (Joins data from User collection)
+async function getPostWithAuthor(postId) {
+    const post = await Post.findById(postId).populate('author', 'name email');
+    console.log(post);
+}</code></pre>
+    </section>
+
+    <!-- 9. Aggregation Pipeline -->
+    <section id="aggregation">
+        <h2>9. Aggregation Pipeline</h2>
+        <p>The aggregation pipeline processes documents through ordered stages (e.g., <code>$match</code>, <code>$group</code>, <code>$project</code>, <code>$sort</code>) to calculate aggregated results.</p>
+
+        <pre><code>// Find total sales revenue per category
+db.orders.aggregate([
+    // Stage 1: Filter completed orders
+    { $match: { status: "completed" } },
+    
+    // Stage 2: Group by category and compute totals
+    { 
+        $group: { 
+            _id: "$category", 
+            totalRevenue: { $sum: { $multiply: ["$price", "$quantity"] } },
+            totalOrders: { $sum: 1 } 
+        } 
+    },
+    
+    // Stage 3: Sort by highest revenue
+    { $sort: { totalRevenue: -1 } }
+]);</code></pre>
+    </section>
+
+    <!-- 10. Mini Project -->
+    <section id="project">
+        <h2>10. Mini Project: Product Inventory API with Mongoose</h2>
+        <p>A functional Node.js/Mongoose script defining a schema, inserting a record, and executing an aggregate query.</p>
+
+        <pre><code>const mongoose = require('mongoose');
+
+const inventorySchema = new mongoose.Schema({
+    item: String,
+    qty: Number,
+    price: Number
+});
+
+const Inventory = mongoose.model('Inventory', inventorySchema);
+
+async function runInventoryApp() {
+    await mongoose.connect('mongodb://127.0.0.1:27017/shop_db');
+    
+    // Seed initial record
+    await Inventory.create({ item: "Keyboard", qty: 50, price: 29.99 });
+
+    // Aggregate total inventory valuation
+    const valuation = await Inventory.aggregate([
+        {
+            $group: {
+                _id: null,
+                totalValue: { $sum: { $multiply: ["$qty", "$price"] } }
+            }
+        }
+    ]);
+
+    console.log("Total Inventory Valuation ($):", valuation[0].totalValue);
+    await mongoose.disconnect();
+}
+
+runInventoryApp();</code></pre>
+    </section>
+
+    <!-- 11. Interview Questions -->
+    <section id="interview">
+        <h2>11. Interview Questions</h2>
+        <ol>
+            <li>
+                <strong>What is BSON and how is it different from JSON?</strong><br>
+                <em>Answer:</em> BSON (Binary JSON) is a binary-encoded serialization format used by MongoDB to store documents. It supports additional data types not found in standard JSON, such as <code>ObjectId</code>, <code>Date</code>, <code>BinData</code>, and <code>Decimal128</code>.
+            </li>
+            <br>
+            <li>
+                <strong>When should you normalize (reference) vs. denormalize (embed) data in MongoDB?</strong><br>
+                <em>Answer:</em> Embed data (denormalization) for 1-to-1 or 1-to-few relationships where data is frequently read together and doesn't grow boundlessly. Use references (normalization) for 1-to-many or many-to-many relationships, or when embedded documents exceed the 16MB document size limit.
+            </li>
+            <br>
+            <li>
+                <strong>What is the purpose of the <code>_id</code> field in MongoDB?</strong><br>
+                <em>Answer:</em> The <code>_id</code> field serves as the primary key for every document in a collection. If not explicitly provided upon insertion, MongoDB automatically generates a unique 12-byte <code>ObjectId</code> value.
+            </li>
+        </ol>
+    </section>
+
+    <!-- 12. Quiz -->
+    <section id="quiz">
+        <h2>12. Quiz: Test Your MongoDB Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which Mongoose method replaces an ObjectId reference with actual document data from another collection?</strong><br>
+                <em>Answer:</em> <code>.populate()</code>
+            </li>
+            <br>
+            <li>
+                <strong>What is the maximum document size limit in MongoDB?</strong><br>
+                <em>Answer:</em> 16 Megabytes (16 MB)
+            </li>
+            <br>
+            <li>
+                <strong>Which aggregation stage is used to filter documents, operating similarly to a <code>WHERE</code> clause in SQL?</strong><br>
+                <em>Answer:</em> <code>$match</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

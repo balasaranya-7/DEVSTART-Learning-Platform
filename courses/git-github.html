@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🐙 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Git Modules</div>
+            <ul class="sidebar-menu">
+              <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to Git & GitHub</a></li>
+    <li><a href="#installation">2. Git Installation & Configuration</a></li>
+    <li><a href="#repository">3. Creating a Repository</a></li>
+    <li><a href="#commands">4. Basic Git Commands</a></li>
+    <li><a href="#pushpull">5. Push, Pull & Clone</a></li>
+    <li><a href="#branching">6. Branching & Merging</a></li>
+    <li><a href="#github">7. Working with GitHub</a></li>
+    <li><a href="#collaboration">8. Collaboration & Pull Requests</a></li>
+    <li><a href="#project">9. Mini Project</a></li>
+    <li><a href="#quiz">10. Quiz</a></li>
+</ul>                
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Essential</span>
+                <h1>Git Version Control</h1>
+                <p>Manage code versions, create branches, collaborate on repositories, and host projects.</p>
+            </section>
+  <main class="content-container">
+
+    <!-- 1. Introduction to Git & GitHub -->
+    <section id="intro">
+        <h2>1. Introduction to Git &amp; GitHub</h2>
+        <p>Understanding the distinction between Git and GitHub is the fundamental first step in modern version control.</p>
+        <ul>
+            <li><strong>Git:</strong> A local, distributed Version Control System (VCS) that tracks changes in your code over time, allowing you to revert to previous states or inspect file history.</li>
+            <li><strong>GitHub:</strong> A cloud-based platform that hosts Git repositories online, providing team collaboration tools, code review mechanisms, and CI/CD automation pipelines.</li>
+            <li><strong>Why Use Version Control?</strong> It prevents accidental file overwrites, enables seamless multi-developer collaboration, and acts as a safety net for software projects.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Git Installation & Configuration -->
+    <section id="installation">
+        <h2>2. Git Installation &amp; Configuration</h2>
+        <p>Before making your first commit, install Git on your operating system and configure your global identity settings so every commit is properly credited.</p>
+
+        <h3>Setting Global Identity</h3>
+        <p>Run these commands in your terminal or Command Prompt:</p>
+        <pre><code># Set your global username
+git config --global user.name "Your Name"
+
+# Set your global email address (must match your GitHub email)
+git config --global user.email "your.email@example.com"
+
+# Set default main branch name
+git config --global init.defaultBranch main
+
+# Verify your configuration settings
+git config --list</code></pre>
+    </section>
+
+    <!-- 3. Creating a Repository -->
+    <section id="repository">
+        <h2>3. Creating a Repository</h2>
+        <p>A repository (or "repo") is a directory containing your project files along with the hidden <code>.git</code> folder that stores all version history.</p>
+
+        <pre><code># Method 1: Turn an existing local folder into a Git repository
+cd path/to/your-project
+git init
+
+# Check the status of tracked and untracked files
+git status</code></pre>
+
+        <ul>
+            <li><strong>The <code>.git</code> Directory:</strong> Created automatically inside your project root when you run <code>git init</code>. Never delete this folder unless you want to erase all version history!</li>
+            <li><strong>The <code>.gitignore</code> File:</strong> A special text file placed in your root folder listing files or directories (like <code>node_modules/</code> or <code>.env</code>) that Git should ignore.</li>
+        </ul>
+    </section>
+
+    <!-- 4. Basic Git Commands -->
+  <section id="commands">
+
+    <h2>4. Basic Git Commands</h2>
+
+    <p>
+        Git commands help developers track changes, save project history,
+        and manage source code efficiently. Every Git project follows three
+        stages: <b>Working Directory</b>, <b>Staging Area</b>, and
+        <b>Local Repository</b>.
+    </p>
+
+    <h3>Git Workflow</h3>
+
+    <p>
+        <b>Working Directory → Staging Area → Local Repository</b>
+    </p>
+
+    <p>
+        First you make changes in your project files. Then you stage those
+        changes using <code>git add</code>. Finally, you permanently save
+        them to the repository using <code>git commit</code>.
+    </p>
+
+<pre><code># Stage a single file
+git add index.html
+
+# Stage all changed files
+git add .
+
+# Save changes to the local repository
+git commit -m "Add hero section"
+
+# View commit history
+git log --oneline
+
+# Compare current changes
+git diff
+</code></pre>
+
+<h3>Command Explanation</h3>
+
+<ul>
+<li><b>git add</b> - Moves changes from the Working Directory to the Staging Area.</li>
+<li><b>git commit</b> - Saves the staged changes permanently in the Local Repository.</li>
+<li><b>git log</b> - Displays the history of all commits.</li>
+<li><b>git diff</b> - Shows the differences between the current changes and the last commit.</li>
+</ul>
+
+</section>
+    <!-- 5. Push, Pull & Clone -->
+    <section id="pushpull">
+        <h2>5. Push, Pull &amp; Clone</h2>
+        <p>These commands sync changes between your local computer and a remote cloud server like GitHub.</p>
+
+        <pre><code># Download an existing repository from GitHub to your machine
+git clone https://github.com/username/repository-name.git
+
+# Link a existing local repository to a remote GitHub URL
+git remote add origin https://github.com/username/repository-name.git
+
+# Send local commits to the remote GitHub repository
+git push -u origin main
+
+# Fetch and merge the latest changes from GitHub into your local folder
+git pull origin main</code></pre>
+    </section>
+
+    <!-- 6. Branching & Merging -->
+    <section id="branching">
+        <h2>6. Branching &amp; Merging</h2>
+        <p>Branches allow you to isolate new features, bug fixes, or experimental code from the production-ready <code>main</code> codebase.</p>
+
+        <pre><code># Create and switch to a new branch
+git checkout -b feature-login    # Legacy syntax
+# OR
+git switch -c feature-login      # Modern syntax
+
+# List all local branches
+git branch
+
+# Switch back to the main branch
+git switch main
+
+# Merge the feature branch into main (run from main branch)
+git merge feature-login
+
+# Delete a branch after merging
+git branch -d feature-login</code></pre>
+    </section>
+
+    <!-- 7. Working with GitHub -->
+    <section id="github">
+        <h2>7. Working with GitHub</h2>
+        <p>GitHub enhances Git by providing remote cloud storage and web management interfaces.</p>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>Remote Origin:</strong> The default alias Git gives to the primary cloud server hosting your repository.</li>
+            <li><strong>Authentication:</strong> Modern GitHub operations require authentication using a **Personal Access Token (PAT)** or an **SSH Key Pair** instead of plain account passwords.</li>
+            <li><strong>GitHub Issues:</strong> Built-in task tracking to log bugs, feature requests, and project tasks.</li>
+        </ul>
+    </section>
+
+    <!-- 8. Collaboration & Pull Requests -->
+    <section id="collaboration">
+        <h2>8. Collaboration &amp; Pull Requests</h2>
+        <p>Collaborating on shared projects follows a standardized workflow to protect code quality.</p>
+
+        <ol>
+            <li><strong>Forking:</strong> Creating a personal copy of another user's public repository under your own GitHub account.</li>
+            <li><strong>Creating a Feature Branch:</strong> Making your edits in an isolated local branch rather than directly on <code>main</code>.</li>
+            <li><strong>Opening a Pull Request (PR):</strong> Proposing your branch's changes to the original repository maintainer for code review and feedback.</li>
+            <li><strong>Code Review &amp; Merge:</strong> Reviewers inspect your changes, request revisions if needed, and merge your code into the project's primary branch.</li>
+        </ol>
+    </section>
+
+    <!-- 9. Mini Project -->
+    <section id="project">
+        <h2>9. Mini Project: Publish a Website to GitHub Pages</h2>
+        <p>Follow these step-by-step commands to publish a static HTML project live on the internet using GitHub Pages.</p>
+
+        <pre><code># Step 1: Initialize your project folder locally
+cd my-portfolio
+git init
+
+# Step 2: Add your files and commit them
+git add .
+git commit -m "Initial commit: Add portfolio files"
+
+# Step 3: Connect to your newly created GitHub repository
+git remote add origin https://github.com/your-username/my-portfolio.git
+git branch -M main
+git push -u origin main
+
+# Step 4: Enable hosting on GitHub
+# Navigate to: Repository Settings -> Pages -> Source: 'Deploy from a branch'
+# Select 'main' branch and click Save!</code></pre>
+    </section>
+
+    <!-- 10. Quiz -->
+    <section id="quiz">
+        <h2>10. Quiz: Test Your Git &amp; GitHub Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which command stages all modified files in the current folder for an upcoming commit?</strong><br>
+                <em>Answer:</em> <code>git add .</code>
+            </li>
+            <br>
+            <li>
+                <strong>What is the difference between <code>git fetch</code> and <code>git pull</code>?</strong><br>
+                <em>Answer:</em> <code>git fetch</code> downloads new changes from the remote server without modifying your local code, whereas <code>git pull</code> fetches AND automatically merges those changes into your local branch.
+            </li>
+            <br>
+            <li>
+                <strong>Which file specifies files and folders that Git should intentionally ignore?</strong><br>
+                <em>Answer:</em> <code>.gitignore</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+               </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

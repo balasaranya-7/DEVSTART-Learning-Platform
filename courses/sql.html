@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🗄️ DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">SQL Modules</div>
+            <ul class="sidebar-menu">
+          <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to Databases</a></li>
+    <li><a href="#sqlintro">2. Introduction to SQL</a></li>
+    <li><a href="#database">3. Creating Databases & Tables</a></li>
+    <li><a href="#datatypes">4. SQL Data Types & Constraints</a></li>
+    <li><a href="#crud">5. CRUD Operations</a></li>
+    <li><a href="#filtering">6. Filtering & Sorting Data</a></li>
+    <li><a href="#functions">7. Aggregate Functions</a></li>
+    <li><a href="#joins">8. SQL Joins</a></li>
+    <li><a href="#keys">9. Primary Key & Foreign Key</a></li>
+    <li><a href="#normalization">10. Normalization</a></li>
+    <li><a href="#mysql">11. MySQL with Applications</a></li>
+    <li><a href="#project">12. Mini Project</a></li>
+    <li><a href="#interview">13. Interview Questions</a></li>
+    <li><a href="#quiz">14. Quiz</a></li>
+</ul>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Beginner</span>
+                <h1>SQL Relational Databases</h1>
+                <p>Query relational databases, structure tables, optimize indexes, and execute joins.</p>
+            </section>
+       <main class="content-container">
+
+    <!-- 1. Introduction to Databases -->
+    <section id="intro">
+        <h2>1. Introduction to Databases</h2>
+        <p>A database is an organized collection of structured data stored electronically in a computer system, managed by a Database Management System (DBMS).</p>
+        <ul>
+            <li><strong>Relational Database Management System (RDBMS):</strong> Stores data in structured tables consisting of rows and columns (e.g., MySQL, PostgreSQL, SQLite, SQL Server).</li>
+            <li><strong>Non-Relational (NoSQL):</strong> Stores unstructured or semi-structured data as key-value pairs, documents, or graphs (e.g., MongoDB, Redis).</li>
+            <li><strong>Key Benefits:</strong> Eliminates data redundancy, enforces data integrity, enables concurrent user access, and ensures data security.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Introduction to SQL -->
+    <section id="sqlintro">
+        <h2>2. Introduction to SQL</h2>
+        <p>SQL (Structured Query Language) is the standard language used to store, manipulate, and retrieve data in relational databases.</p>
+
+        <h3>SQL Sub-Languages</h3>
+        <ul>
+            <li><strong>DDL (Data Definition Language):</strong> Defines database structure (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>).</li>
+            <li><strong>DML (Data Manipulation Language):</strong> Manages data within objects (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</li>
+            <li><strong>DQL (Data Query Language):</strong> Retrieves data from the database (<code>SELECT</code>).</li>
+            <li><strong>DCL (Data Control Language):</strong> Controls access permissions (<code>GRANT</code>, <code>REVOKE</code>).</li>
+            <li><strong>TCL (Transaction Control Language):</strong> Manages database transactions (<code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>).</li>
+        </ul>
+    </section>
+
+    <!-- 3. Creating Databases & Tables -->
+    <section id="database">
+        <h2>3. Creating Databases &amp; Tables</h2>
+        <p>Learn how to initialize a database container and create structured tables with schema definitions.</p>
+
+        <pre><code>-- 1. Create a new database
+CREATE DATABASE company_db;
+
+-- 2. Select the database for use
+USE company_db;
+
+-- 3. Create a table
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    salary DECIMAL(10, 2),
+    hire_date DATE
+);
+
+-- 4. Modify existing table structure
+ALTER TABLE employees ADD COLUMN department VARCHAR(50);
+
+-- 5. Delete table
+-- DROP TABLE employees;</code></pre>
+    </section>
+
+    <!-- 4. SQL Data Types & Constraints -->
+    <section id="datatypes">
+        <h2>4. SQL Data Types &amp; Constraints</h2>
+        <p>Constraints enforce business rules and data validation directly at the column level.</p>
+
+        <h3>Common SQL Data Types</h3>
+        <ul>
+            <li><code>INT</code> / <code>BIGINT</code>: Whole numbers.</li>
+            <li><code>VARCHAR(n)</code>: Variable-length string up to <em>n</em> characters.</li>
+            <li><code>DECIMAL(p, s)</code>: Exact numeric values with <em>p</em> precision and <em>s</em> scale.</li>
+            <li><code>DATE</code> / <code>DATETIME</code> / <code>TIMESTAMP</code>: Calendar dates and time values.</li>
+            <li><code>BOOLEAN</code>: Stores <code>TRUE</code> or <code>FALSE</code> values.</li>
+        </ul>
+
+        <h3>Common Column Constraints</h3>
+        <pre><code>CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,            -- Must contain a value
+    sku VARCHAR(20) UNIQUE,                        -- All values must be distinct
+    price DECIMAL(8,2) CHECK (price &gt; 0),          -- Validates numerical range
+    stock_qty INT DEFAULT 0                        -- Assigns fallback value if omitted
+);</code></pre>
+    </section>
+
+    <!-- 5. CRUD Operations -->
+    <section id="crud">
+        <h2>5. CRUD Operations</h2>
+        <p>CRUD stands for <strong>Create</strong>, <strong>Read</strong>, <strong>Update</strong>, and <strong>Delete</strong> — the four foundational actions in database management.</p>
+
+        <pre><code>-- CREATE (Insert Data)
+INSERT INTO employees (first_name, last_name, email, salary, hire_date, department)
+VALUES ('Sarah', 'Connor', 's.connor@company.com', 75000.00, '2024-01-15', 'Engineering');
+
+-- READ (Fetch Data)
+SELECT emp_id, first_name, salary FROM employees;
+
+-- UPDATE (Modify Existing Records)
+UPDATE employees 
+SET salary = 80000.00, department = 'Senior Engineering'
+WHERE emp_id = 1;
+
+-- DELETE (Remove Records)
+DELETE FROM employees 
+WHERE emp_id = 1;</code></pre>
+    </section>
+
+    <!-- 6. Filtering & Sorting Data -->
+    <section id="filtering">
+        <h2>6. Filtering &amp; Sorting Data</h2>
+        <p>Refine queries using logical conditions, pattern matching, ordering, and pagination.</p>
+
+        <pre><code>-- Filter using WHERE clause with combined conditions
+SELECT * FROM employees
+WHERE salary &gt;= 60000 
+  AND department IN ('Engineering', 'Data Science')
+  AND last_name LIKE 'C%';  -- Last names starting with 'C'
+
+-- Sort records using ORDER BY
+SELECT * FROM employees
+ORDER BY salary DESC, last_name ASC;
+
+-- Limit results for pagination
+SELECT * FROM employees
+ORDER BY hire_date DESC
+LIMIT 5 OFFSET 0;  -- First 5 most recent hires</code></pre>
+    </section>
+
+    <!-- 7. Aggregate Functions -->
+    <section id="functions">
+        <h2>7. Aggregate Functions</h2>
+        <p>Aggregate functions perform calculations on multiple values in a column and return a single summary value.</p>
+
+        <pre><code>-- Basic Aggregates
+SELECT 
+    COUNT(*) AS total_employees,
+    AVG(salary) AS average_salary,
+    MAX(salary) AS highest_salary,
+    MIN(salary) AS lowest_salary,
+    SUM(salary) AS total_payroll
+FROM employees;
+
+-- Grouping data with GROUP BY and filtering groups with HAVING
+SELECT department, COUNT(*) AS dept_count, AVG(salary) AS avg_sal
+FROM employees
+GROUP BY department
+HAVING AVG(salary) &gt; 70000;</code></pre>
+    </section>
+
+    <!-- 8. SQL Joins -->
+    <section id="joins">
+        <h2>8. SQL Joins</h2>
+        <p>Joins combine rows from two or more tables based on a related column between them.</p>
+
+        <pre><code>-- INNER JOIN: Returns matching rows in both tables
+SELECT e.first_name, e.last_name, d.department_name
+FROM employees e
+INNER JOIN departments d ON e.department_id = d.department_id;
+
+-- LEFT JOIN: Returns all rows from left table + matched rows from right table
+SELECT e.first_name, e.last_name, d.department_name
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.department_id;
+
+-- RIGHT JOIN: Returns all rows from right table + matched rows from left table
+SELECT e.first_name, e.last_name, d.department_name
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.department_id;</code></pre>
+    </section>
+
+    <!-- 9. Primary Key & Foreign Key -->
+    <section id="keys">
+        <h2>9. Primary Key &amp; Foreign Key</h2>
+        <p>Keys define unique identifiers and establish relational links across database entities.</p>
+
+        <pre><code>-- Parent Table
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY AUTO_INCREMENT,
+    department_name VARCHAR(100) NOT NULL
+);
+
+-- Child Table establishing Foreign Key relation
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    dept_id INT,
+    
+    -- Enforce Referential Integrity
+    CONSTRAINT fk_department
+        FOREIGN KEY (dept_id) 
+        REFERENCES departments(department_id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);</code></pre>
+    </section>
+
+    <!-- 10. Normalization -->
+    <section id="normalization">
+        <h2>10. Normalization</h2>
+        <p>Normalization is the process of organizing data to reduce redundancy and prevent insert, update, and delete anomalies.</p>
+
+        <ul>
+            <li><strong>1NF (First Normal Form):</strong> Each table cell must contain atomic (single) values, and each record must be unique.</li>
+            <li><strong>2NF (Second Normal Form):</strong> Must be in 1NF, and all non-key attributes must be fully functionally dependent on the entire primary key (no partial dependencies).</li>
+            <li><strong>3NF (Third Normal Form):</strong> Must be in 2NF, and no non-key attribute should depend on another non-key attribute (no transitive dependencies).</li>
+        </ul>
+    </section>
+
+    <!-- 11. MySQL with Applications -->
+    <section id="mysql">
+        <h2>11. MySQL with Applications</h2>
+        <p>Integrate a relational MySQL database into your backend applications using native drivers or ORMs.</p>
+
+        <pre><code># Python example using mysql-connector-python
+import mysql.connector
+
+# Establish connection
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="securepassword",
+    database="company_db"
+)
+
+cursor = db.cursor(dictionary=True)
+
+# Parameterized Query (Prevents SQL Injection)
+query = "SELECT * FROM employees WHERE department = %s"
+cursor.execute(query, ("Engineering",))
+
+results = cursor.fetchall()
+for row in results:
+    print(f"Name: {row['first_name']}, Salary: ${row['salary']}")
+
+db.close()</code></pre>
+    </section>
+
+    <!-- 12. Mini Project -->
+    <section id="project">
+        <h2>12. Mini Project: E-Commerce Store Schema</h2>
+        <p>A relational schema for an online store tracking customers, orders, and products.</p>
+
+        <pre><code>-- Customers Table
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- Orders Table
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+-- Query: Calculate Total Spend per Customer
+SELECT 
+    c.full_name,
+    COUNT(o.order_id) AS total_orders,
+    COALESCE(SUM(o.total_amount), 0.00) AS total_spent
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.full_name;</code></pre>
+    </section>
+
+    <!-- 13. Interview Questions -->
+    <section id="interview">
+        <h2>13. Interview Questions</h2>
+        <ol>
+            <li>
+                <strong>What is the difference between WHERE and HAVING clauses?</strong><br>
+                <em>Answer:</em> <code>WHERE</code> filters individual rows before grouping occurs and cannot contain aggregate functions. <code>HAVING</code> filters grouped records after <code>GROUP BY</code> and works with aggregate operations (e.g., <code>HAVING COUNT(*) &gt; 5</code>).
+            </li>
+            <br>
+            <li>
+                <strong>What is the difference between DELETE, TRUNCATE, and DROP?</strong><br>
+                <em>Answer:</em> <code>DELETE</code> is a DML command that removes specified rows and can be rolled back. <code>TRUNCATE</code> is a DDL command that removes all rows quickly without logging individual row deletions. <code>DROP</code> removes both data and the table structure entirely from the database.
+            </li>
+            <br>
+            <li>
+                <strong>What is a Database Index and why is it useful?</strong><br>
+                <em>Answer:</em> An index is a data structure (typically a B-Tree) that speeds up data retrieval operations on a table at the cost of additional storage and slower write operations (<code>INSERT</code>/<code>UPDATE</code>).
+            </li>
+        </ol>
+    </section>
+
+    <!-- 14. Quiz -->
+    <section id="quiz">
+        <h2>14. Quiz: Test Your SQL Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which SQL clause is used to eliminate duplicate rows from a query result?</strong><br>
+                <em>Answer:</em> <code>DISTINCT</code> (e.g., <code>SELECT DISTINCT department FROM employees;</code>)
+            </li>
+            <br>
+            <li>
+                <strong>What type of join returns all records when there is a match in either left or right table?</strong><br>
+                <em>Answer:</em> <code>FULL OUTER JOIN</code>
+            </li>
+            <br>
+            <li>
+                <strong>Which aggregate function calculates the average value of a numeric column?</strong><br>
+                <em>Answer:</em> <code>AVG()</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+        </main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

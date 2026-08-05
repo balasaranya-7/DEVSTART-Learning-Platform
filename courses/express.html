@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express.js Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🚂 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Express Modules</div>
+            <ul class="sidebar-menu">
+                <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to Express.js</a></li>
+    <li><a href="#setup">2. Installation & Project Setup</a></li>
+    <li><a href="#routing">3. Routing</a></li>
+    <li><a href="#middleware">4. Middleware</a></li>
+    <li><a href="#requests">5. Request & Response Objects</a></li>
+    <li><a href="#crud">6. Building CRUD APIs</a></li>
+    <li><a href="#static">7. Serving Static Files & Templates</a></li>
+    <li><a href="#database">8. Database Integration</a></li>
+    <li><a href="#authentication">9. Authentication & Authorization</a></li>
+    <li><a href="#deployment">10. Deployment</a></li>
+    <li><a href="#project">11. Mini Project</a></li>
+    <li><a href="#quiz">12. Quiz</a></li>
+</ul>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>Express.js Framework</h1>
+                <p>Design web backend applications, middleware chains, and HTTP routing endpoints.</p>
+            </section>
+          <main class="content-container">
+
+    <!-- 1. Introduction to Express.js -->
+    <section id="intro">
+        <h2>1. Introduction to Express.js</h2>
+        <p>Express.js is a minimal, fast, and unopinionated web framework for Node.js that provides a robust set of features for building web and mobile applications.</p>
+        <ul>
+            <li><strong>Minimalist &amp; Flexible:</strong> Gives developers full control over application architecture without enforcing rigid structure.</li>
+            <li><strong>Middleware Pipeline:</strong> Built entirely around a pipeline of functions that process HTTP requests step-by-step.</li>
+            <li><strong>Robust Routing:</strong> Highly customizable routing system to handle various HTTP verbs and URL patterns.</li>
+            <li><strong>Industry Standard:</strong> Forms the core backend framework for popular tech stacks like MERN (MongoDB, Express, React, Node) and MEAN.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Installation & Project Setup -->
+    <section id="setup">
+        <h2>2. Installation &amp; Project Setup</h2>
+        <p>Setting up an Express application involves initializing a Node.js project and installing Express along with development tools like <code>nodemon</code>.</p>
+
+        <pre><code># Initialize project directory
+mkdir express-app &amp;&amp; cd express-app
+npm init -y
+
+# Install Express and environment utility
+npm install express dotenv
+
+# Install Nodemon for auto-reloading during development
+npm install --save-dev nodemon</code></pre>
+
+        <h3>Basic Server Setup (server.js)</h3>
+        <pre><code>const express = require('express');
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Root Endpoint
+app.get('/', (req, res) =&gt; {
+    res.send('Express Server is running successfully!');
+});
+
+// Start Server
+app.listen(PORT, () =&gt; {
+    console.log(`Server executing on http://localhost:${PORT}`);
+});</code></pre>
+    </section>
+
+    <!-- 3. Routing -->
+    <section id="routing">
+        <h2>3. Routing</h2>
+        <p>Routing determines how an application responds to a client request to a particular endpoint (URI and HTTP method).</p>
+
+        <pre><code>const express = require('express');
+const app = express();
+
+// Standard Method Routes
+app.get('/api/users', (req, res) =&gt; { /* Fetch users */ });
+app.post('/api/users', (req, res) =&gt; { /* Create user */ });
+app.put('/api/users/:id', (req, res) =&gt; { /* Update user */ });
+app.delete('/api/users/:id', (req, res) =&gt; { /* Delete user */ });
+
+// Modular Routing using express.Router()
+const router = express.Router();
+
+router.get('/profile', (req, res) =&gt; {
+    res.json({ user: 'Alex', status: 'Active' });
+});
+
+app.use('/api/v1', router); // Accessible at /api/v1/profile</code></pre>
+    </section>
+
+    <!-- 4. Middleware -->
+    <section id="middleware">
+        <h2>4. Middleware</h2>
+        <p>Middleware functions are functions that have access to the request object (<code>req</code>), the response object (<code>res</code>), and the <code>next</code> function in the application’s request-response cycle.</p>
+
+        <pre><code>// Custom Logger Middleware
+const requestLogger = (req, res, next) =&gt; {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    next(); // Pass control to the next middleware function
+};
+
+app.use(requestLogger);
+
+// Built-in Middleware for JSON Parsing
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Error Handling Middleware (Takes 4 arguments)
+app.use((err, req, res, next) =&gt; {
+    console.error(err.stack);
+    res.status(500).json({ error: 'Internal Server Error' });
+});</code></pre>
+    </section>
+
+    <!-- 5. Request & Response Objects -->
+    <section id="requests">
+        <h2>5. Request &amp; Response Objects</h2>
+        <p>The <code>req</code> object represents the HTTP request and contains property data. The <code>res</code> object handles sending the HTTP response back to the client.</p>
+
+        <pre><code>app.post('/products/:category', (req, res) =&gt; {
+    // Request Attributes
+    const category = req.params.category;      // URL Parameter (:category)
+    const sortBy = req.query.sort;             // Query String (?sort=price)
+    const { name, price } = req.body;          // Parsed JSON Payload
+    const userAgent = req.headers['user-agent'];// Request Headers
+
+    // Response Methods
+    res.status(201).json({
+        success: true,
+        category,
+        sortBy,
+        data: { name, price }
+    });
+});</code></pre>
+    </section>
+
+    <!-- 6. Building CRUD APIs -->
+    <section id="crud">
+        <h2>6. Building CRUD APIs</h2>
+        <p>A complete implementation of RESTful CRUD (Create, Read, Update, Delete) endpoints using an in-memory array store.</p>
+
+        <pre><code>let items = [
+    { id: 1, name: 'Item One' },
+    { id: 2, name: 'Item Two' }
+];
+
+// READ ALL
+app.get('/api/items', (req, res) =&gt; res.json(items));
+
+// READ ONE
+app.get('/api/items/:id', (req, res) =&gt; {
+    const item = items.find(i =&gt; i.id === parseInt(req.params.id));
+    if (!item) return res.status(404).json({ message: 'Item not found' });
+    res.json(item);
+});
+
+// CREATE
+app.post('/api/items', (req, res) =&gt; {
+    const newItem = { id: Date.now(), name: req.body.name };
+    items.push(newItem);
+    res.status(201).json(newItem);
+});
+
+// UPDATE
+app.put('/api/items/:id', (req, res) =&gt; {
+    const item = items.find(i =&gt; i.id === parseInt(req.params.id));
+    if (!item) return res.status(404).json({ message: 'Item not found' });
+    item.name = req.body.name;
+    res.json(item);
+});
+
+// DELETE
+app.delete('/api/items/:id', (req, res) =&gt; {
+    items = items.filter(i =&gt; i.id !== parseInt(req.params.id));
+    res.status(204).send();
+});</code></pre>
+    </section>
+
+    <!-- 7. Serving Static Files & Templates -->
+    <section id="static">
+        <h2>7. Serving Static Files &amp; Templates</h2>
+        <p>Express makes serving static files (images, CSS, JS scripts) straightforward using built-in middleware, and supports template engines like EJS or Pug for dynamic server-side rendering.</p>
+
+        <pre><code>// Serve static assets from 'public' directory
+app.use(express.static('public'));
+
+// Configure EJS template engine
+app.set('view engine', 'ejs');
+app.set('views', './views');
+
+// Render EJS template (views/index.ejs)
+app.get('/home', (req, res) =&gt; {
+    res.render('index', { title: 'Home Page', username: 'Alex' });
+});</code></pre>
+    </section>
+
+    <!-- 8. Database Integration -->
+    <section id="database">
+        <h2>8. Database Integration</h2>
+        <p>Connect Express to MongoDB using Mongoose or relational databases like PostgreSQL using ORMs like Sequelize or Prisma.</p>
+
+        <pre><code>// Connecting MongoDB with Mongoose
+const mongoose = require('mongoose');
+
+mongoose.connect('mongodb://127.0.0.1:27017/app_db')
+    .then(() =&gt; console.log('MongoDB Connected'))
+    .catch(err =&gt; console.error('DB Connection Error:', err));
+
+// Mongoose Schema Definition
+const UserSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    email: { type: String, unique: true, required: true }
+});
+
+const User = mongoose.model('User', UserSchema);</code></pre>
+    </section>
+
+    <!-- 9. Authentication & Authorization -->
+    <section id="authentication">
+        <h2>9. Authentication &amp; Authorization</h2>
+        <p>Secure endpoints by verifying JSON Web Tokens (JWT) inside custom authorization middleware.</p>
+
+        <pre><code>const jwt = require('jsonwebtoken');
+
+// Auth Guard Middleware
+const verifyToken = (req, res, next) =&gt; {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader &amp;&amp; authHeader.split(' ')[1]; // Expects: "Bearer &lt;TOKEN&gt;"
+
+    if (!token) return res.status(401).json({ message: 'Access Denied: No Token Provided' });
+
+    try {
+        const verified = jwt.verify(token, process.env.JWT_SECRET || 'supersecretkey');
+        req.user = verified;
+        next();
+    } catch (err) {
+        res.status(403).json({ message: 'Invalid or Expired Token' });
+    }
+};
+
+// Protected Endpoint
+app.get('/api/dashboard', verifyToken, (req, res) =&gt; {
+    res.json({ message: 'Protected Data Access Granted', user: req.user });
+});</code></pre>
+    </section>
+
+    <!-- 10. Deployment -->
+    <section id="deployment">
+        <h2>10. Deployment</h2>
+        <p>Prepare Express applications for production deployment on platforms like Vercel, Render, AWS, or DigitalOcean.</p>
+
+        <ul>
+            <li><strong>Security Headers:</strong> Use <code>helmet</code> to automatically configure protective HTTP headers.</li>
+            <li><strong>Cross-Origin Resource Sharing:</strong> Use <code>cors</code> to enable or restrict cross-origin access safely.</li>
+            <li><strong>Environment Variables:</strong> Store database strings, secrets, and API keys inside a <code>.env</code> file.</li>
+            <li><strong>Process Manager:</strong> Run applications using PM2 or Docker containers to ensure zero-downtime reboots on crash.</li>
+        </ul>
+    </section>
+
+    <!-- 11. Mini Project -->
+    <section id="project">
+        <h2>11. Mini Project: Express Bookmark API</h2>
+        <p>A light RESTful Bookmark API with routing and JSON parsing built-in.</p>
+
+        <pre><code>const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+let bookmarks = [];
+
+app.post('/bookmarks', (req, res) =&gt; {
+    const { title, url } = req.body;
+    if (!title || !url) {
+        return res.status(400).json({ error: 'Title and URL are required' });
+    }
+    const bookmark = { id: Date.now(), title, url };
+    bookmarks.push(bookmark);
+    res.status(201).json(bookmark);
+});
+
+app.get('/bookmarks', (req, res) =&gt; {
+    res.json(bookmarks);
+});
+
+if (require.main === module) {
+    app.listen(3000, () =&gt; console.log('Bookmark API running on port 3000'));
+}
+
+module.exports = app;</code></pre>
+    </section>
+
+    <!-- 12. Quiz -->
+    <section id="quiz">
+        <h2>12. Quiz: Test Your Express.js Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which built-in middleware in Express is required to parse incoming requests with JSON payloads?</strong><br>
+                <em>Answer:</em> <code>express.json()</code>
+            </li>
+            <br>
+            <li>
+                <strong>How many parameters must an Express error-handling middleware function accept?</strong><br>
+                <em>Answer:</em> 4 parameters: <code>(err, req, res, next)</code>
+            </li>
+            <br>
+            <li>
+                <strong>What function must be called inside a standard custom middleware to pass control to the next handler?</strong><br>
+                <em>Answer:</em> <code>next()</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

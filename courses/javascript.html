@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Course - DEVSTART</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>⚡ DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">JS Modules</div>
+            <ul class="sidebar-menu">
+              <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to JavaScript</a></li>
+    <li><a href="#whyjs">2. Why JavaScript?</a></li>
+    <li><a href="#syntax">3. JavaScript Syntax</a></li>
+    <li><a href="#variables">4. Variables</a></li>
+    <li><a href="#datatypes">5. Data Types</a></li>
+    <li><a href="#operators">6. Operators</a></li>
+    <li><a href="#conditions">7. Conditional Statements</a></li>
+    <li><a href="#loops">8. Loops</a></li>
+    <li><a href="#functions">9. Functions</a></li>
+    <li><a href="#arrays">10. Arrays</a></li>
+    <li><a href="#objects">11. Objects</a></li>
+    <li><a href="#strings">12. String Methods</a></li>
+    <li><a href="#dom">13. DOM Manipulation</a></li>
+    <li><a href="#events">14. Events</a></li>
+    <li><a href="#timers">15. Timers (setTimeout & setInterval)</a></li>
+    <li><a href="#es6">16. ES6 Features</a></li>
+    <li><a href="#async">17. Async JavaScript</a></li>
+    <li><a href="#fetch">18. Fetch API</a></li>
+    <li><a href="#storage">19. Local Storage</a></li>
+    <li><a href="#bestpractices">20. Best Practices</a></li>
+    <li><a href="#project">21. Mini Project</a></li>
+    <li><a href="#quiz">22. Quiz</a></li>
+</ul> 
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>JavaScript (ES6+)</h1>
+                <p>Master dynamic client-side scripting, event handling, promises, and API interaction.</p>
+            </section>
+             <main class="content-container">
+
+    <!-- 1. Introduction to JavaScript -->
+    <section id="intro">
+        <h2>1. Introduction to JavaScript</h2>
+        <p>JavaScript (JS) is a lightweight, interpreted programming language designed to add interactivity, logic, and dynamic behavior to websites.</p>
+        <ul>
+            <li><strong>HTML</strong> defines the structure of a page.</li>
+            <li><strong>CSS</strong> provides style and visual appearance.</li>
+            <li><strong>JavaScript</strong> controls behavior, enabling animations, popups, and dynamic data loading.</li>
+        </ul>
+        <pre><code>// Example: Showing a simple alert in the browser
+alert("Welcome to JavaScript!");</code></pre>
+    </section>
+
+    <!-- 2. Why JavaScript? -->
+    <section id="whyjs">
+        <h2>2. Why JavaScript?</h2>
+        <p>JavaScript is essential for modern software development due to its versatility and industry adoption:</p>
+        <ul>
+            <li><strong>Universal Language of the Web:</strong> Runs natively in every modern web browser without extra plugins.</li>
+            <li><strong>Full-Stack Potential:</strong> Used on the frontend (React, Vue) and backend (Node.js).</li>
+            <li><strong>Event-Driven & Asynchronous:</strong> Handles user actions (clicks, keypresses) without refreshing the entire page.</li>
+        </ul>
+    </section>
+
+    <!-- 3. JavaScript Syntax -->
+    <section id="syntax">
+        <h2>3. JavaScript Syntax</h2>
+        <p>Syntax refers to the set of rules that dictate how JavaScript programs are written.</p>
+        <ul>
+            <li><strong>Case-Sensitive:</strong> <code>myVariable</code> and <code>myvariable</code> are treated as two distinct items.</li>
+            <li><strong>Comments:</strong> Use <code>//</code> for single-line comments or <code>/* ... */</code> for multi-line comments.</li>
+            <li><strong>Semicolons:</strong> Optional at the end of statements, but recommended for clarity.</li>
+        </ul>
+        <pre><code>// Single-line comment
+
+/*
+  Multi-line comment
+  explaining logic.
+*/
+let score = 100; // Statement ending with a semicolon</code></pre>
+    </section>
+
+    <!-- 4. Variables -->
+    <section id="variables">
+        <h2>4. Variables</h2>
+        <p>Variables serve as containers for storing data values. In modern JavaScript, use <code>let</code> and <code>const</code> instead of legacy <code>var</code>.</p>
+        <ul>
+            <li><code>const</code>: Use by default for values that will never be reassigned.</li>
+            <li><code>let</code>: Use when you expect the value to change over time.</li>
+            <li><code>var</code>: Function-scoped legacy keyword; avoid using in modern JS to prevent scope bugs.</li>
+        </ul>
+        <pre><code>const pi = 3.14159; // Cannot be reassigned
+let currentScore = 10;
+currentScore = 15;  // Valid re-assignment</code></pre>
+    </section>
+
+    <!-- 5. Data Types -->
+    <section id="datatypes">
+        <h2>5. Data Types</h2>
+        <p>JavaScript supports both primitive data types (passed by value) and reference data types (passed by memory reference).</p>
+        <ul>
+            <li><strong>String:</strong> Textual data enclosed in quotes — <code>"Hello World"</code></li>
+            <li><strong>Number:</strong> Integers and floating-point values — <code>42</code>, <code>9.99</code></li>
+            <li><strong>Boolean:</strong> Logical flags — <code>true</code> or <code>false</code></li>
+            <li><strong>Undefined:</strong> A variable that has been declared but not assigned a value.</li>
+            <li><strong>Null:</strong> Intentional absence of any value.</li>
+            <li><strong>Object / Array:</strong> Complex collections of key-value pairs or ordered lists.</li>
+        </ul>
+        <pre><code>let username = "Alice"; // String
+let age = 25;           // Number
+let isActive = true;    // Boolean
+let data = null;        // Null</code></pre>
+    </section>
+
+    <!-- 6. Operators -->
+    <section id="operators">
+        <h2>6. Operators</h2>
+        <p>Operators perform mathematical, comparison, and logical operations on variables and values.</p>
+        <ul>
+            <li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (Remainder)</li>
+            <li><strong>Strict Equality (===):</strong> Compares both value and data type without performing type conversion.</li>
+            <li><strong>Loose Equality (==):</strong> Compares values after performing type conversion (avoid using).</li>
+            <li><strong>Logical:</strong> <code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</li>
+        </ul>
+        <pre><code>console.log(5 === "5"); // false (different data types)
+console.log(5 == "5");  // true (type coercion applied)
+console.log(10 > 5 && 2 < 4); // true</code></pre>
+    </section>
+
+    <!-- 7. Conditional Statements -->
+    <section id="conditions">
+        <h2>7. Conditional Statements</h2>
+        <p>Conditions execute specific code blocks based on whether an expression evaluates to <code>true</code> or <code>false</code>.</p>
+        <pre><code>let age = 18;
+
+if (age >= 18) {
+    console.log("Access granted.");
+} else if (age >= 13) {
+    console.log("Restricted access.");
+} else {
+    console.log("Access denied.");
+}
+
+// Ternary Operator (Shortened syntax)
+let canVote = (age >= 18) ? "Yes" : "No";</code></pre>
+    </section>
+
+    <!-- 8. Loops -->
+    <section id="loops">
+        <h2>8. Loops</h2>
+        <p>Loops automate repetitive tasks by repeating a code block until a specific exit condition is met.</p>
+        <pre><code>// For Loop - Standard iteration counter
+for (let i = 0; i < 3; i++) {
+    console.log(`Count: ${i}`);
+}
+
+// While Loop - Runs while condition remains true
+let energy = 3;
+while (energy > 0) {
+    console.log("Running...");
+    energy--;
+}
+
+// For...of Loop - Iterates directly over array elements
+const colors = ["Red", "Green", "Blue"];
+for (const color of colors) {
+    console.log(color);
+}</code></pre>
+    </section>
+
+    <!-- 9. Functions -->
+    <section id="functions">
+        <h2>9. Functions</h2>
+        <p>Functions are reusable blocks of code designed to perform a specific task when invoked.</p>
+        <pre><code>// Function Declaration
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+// Arrow Function (Modern ES6 syntax)
+const addNumbers = (a, b) => a + b;
+
+console.log(greet("Sarah")); // Output: Hello, Sarah!
+console.log(addNumbers(5, 10)); // Output: 15</code></pre>
+    </section>
+
+    <!-- 10. Arrays -->
+    <section id="arrays">
+        <h2>10. Arrays</h2>
+        <p>Arrays are ordered collections used to store multiple values inside a single variable reference.</p>
+        <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+// Useful Array Methods
+fruits.push("Orange");    // Adds item to the end
+fruits.pop();            // Removes last item
+fruits.unshift("Mango"); // Adds item to the beginning
+
+// Array iteration using .map()
+let upperFruits = fruits.map(item => item.toUpperCase());</code></pre>
+    </section>
+
+    <!-- 11. Objects -->
+    <section id="objects">
+        <h2>11. Objects</h2>
+        <p>Objects store data in structured key-value pairs, representing real-world entities.</p>
+        <pre><code>const user = {
+    name: "Alex",
+    age: 28,
+    role: "Developer",
+    greet() {
+        console.log(`Hi, I am ${this.name}`);
+    }
+};
+
+// Accessing properties via dot or bracket notation
+console.log(user.name);      // Dot notation
+console.log(user["role"]);  // Bracket notation
+user.greet();                // Method call</code></pre>
+    </section>
+
+    <!-- 12. String Methods -->
+    <section id="strings">
+        <h2>12. String Methods</h2>
+        <p>JavaScript provides built-in methods to analyze, manipulate, and format textual data easily.</p>
+        <pre><code>let message = "  JavaScript Language  ";
+
+console.log(message.trim());               // Removes surrounding whitespace
+console.log(message.toLowerCase());        // "  javascript language  "
+console.log(message.includes("Script"));   // true
+console.log(message.replace("Language", "JS")); // Replaces matching text</code></pre>
+    </section>
+
+    <!-- 13. DOM Manipulation -->
+    <section id="dom">
+        <h2>13. DOM Manipulation</h2>
+        <p>The Document Object Model (DOM) treats an HTML page as a tree structure, enabling JS to alter elements dynamically.</p>
+        <pre><code>// Selecting elements
+const title = document.querySelector("#main-heading");
+const button = document.getElementById("submit-btn");
+
+// Modifying content & styles
+title.textContent = "Updated Page Title";
+title.style.color = "blue";</code></pre>
+    </section>
+
+    <!-- 14. Events -->
+    <section id="events">
+        <h2>14. Events</h2>
+        <p>Events listen for user interactions like mouse clicks, keyboard presses, or page scrolls.</p>
+        <pre><code>const btn = document.querySelector("#click-btn");
+
+btn.addEventListener("click", (event) => {
+    console.log("Button clicked!", event.target);
+});</code></pre>
+    </section>
+
+    <!-- 15. Timers (setTimeout & setInterval) -->
+    <section id="timers">
+        <h2>15. Timers (setTimeout & setInterval)</h2>
+        <p>Timers allow code execution after a delay or repeatedly at scheduled intervals.</p>
+        <pre><code>// setTimeout: Runs ONCE after specified delay (ms)
+setTimeout(() => {
+    console.log("Executed after 2 seconds");
+}, 2000);
+
+// setInterval: Runs REPEATEDLY every interval
+const timerId = setInterval(() => {
+    console.log("Tick...");
+}, 1000);
+
+// Stop interval using clearInterval
+clearInterval(timerId);</code></pre>
+    </section>
+
+    <!-- 16. ES6 Features -->
+    <section id="es6">
+        <h2>16. ES6 Features</h2>
+        <p>ES6 (ECMAScript 2015) introduced powerful improvements that modernized JavaScript syntax.</p>
+        <ul>
+            <li><strong>Template Literals:</strong> Multi-line strings using backticks (<code>` `</code>) and dynamic interpolation <code>${var}</code>.</li>
+            <li><strong>Destructuring:</strong> Unpack values from arrays or properties from objects directly.</li>
+            <li><strong>Spread Operator (<code>...</code>):</strong> Expands arrays or objects into individual elements.</li>
+        </ul>
+        <pre><code>// Object Destructuring
+const person = { firstName: "Jane", status: "Active" };
+const { firstName, status } = person;
+
+// Spread Operator
+const arr1 = [1, 2];
+const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]</code></pre>
+    </section>
+
+    <!-- 17. Async JavaScript -->
+    <section id="async">
+        <h2>17. Async JavaScript</h2>
+        <p>Asynchronous patterns prevent long-running tasks (like fetching server data) from freezing the user interface.</p>
+        <pre><code>// Promises handle completion or failure of async tasks
+const fetchData = new Promise((resolve, reject) => {
+    let success = true;
+    if (success) resolve("Data loaded successfully");
+    else reject("Server Error");
+});
+
+fetchData
+    .then(result => console.log(result))
+    .catch(error => console.error(error));</code></pre>
+    </section>
+
+    <!-- 18. Fetch API -->
+    <section id="fetch">
+        <h2>18. Fetch API</h2>
+        <p>The <code>fetch()</code> method makes HTTP requests to endpoints to send or retrieve external data using Promises or <code>async/await</code>.</p>
+        <pre><code>// Fetching data using modern async/await syntax
+async function getUserData() {
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+        const data = await response.json();
+        console.log(data.name);
+    } catch (error) {
+        console.error("Failed to fetch user data:", error);
+    }
+}
+
+getUserData();</code></pre>
+    </section>
+
+    <!-- 19. Local Storage -->
+    <section id="storage">
+        <h2>19. Local Storage</h2>
+        <p>Local Storage allows developers to store persistent key-value pairs directly inside the user's browser.</p>
+        <pre><code>// Save string data
+localStorage.setItem("theme", "dark");
+
+// Save complex objects (must convert to JSON string first)
+const userConfig = { font: "Arial", size: 16 };
+localStorage.setItem("config", JSON.stringify(userConfig));
+
+// Retrieve and parse object back
+const savedConfig = JSON.parse(localStorage.getItem("config"));
+
+// Remove data
+localStorage.removeItem("theme");</code></pre>
+    </section>
+
+    <!-- 20. Best Practices -->
+    <section id="bestpractices">
+        <h2>20. Best Practices</h2>
+        <p>Follow these established standards to write clean, maintainable, and bug-free JavaScript:</p>
+        <ul>
+            <li><strong>Avoid Global Variables:</strong> Encapsulate code in modules or functions to prevent naming conflicts.</li>
+            <li><strong>Use Meaningful Names:</strong> Prefer descriptive names like <code>totalPrice</code> over single letters like <code>x</code>.</li>
+            <li><strong>Use Strict Comparison:</strong> Always prefer <code>===</code> and <code>!==</code> over <code>==</code> and <code>!=</code>.</li>
+            <li><strong>Handle Errors Gracefully:</strong> Wrap asynchronous network operations inside <code>try...catch</code> blocks.</li>
+        </ul>
+    </section>
+
+    <!-- 21. Mini Project -->
+    <section id="project">
+        <h2>21. Mini Project: Interactive Counter</h2>
+        <p>Below is a functional interactive counter combining DOM manipulation, event listeners, and basic state logic.</p>
+        <pre><code>&lt;!-- HTML Structure --&gt;
+&lt;h3 id="counter-value"&gt;0&lt;/h3&gt;
+&lt;button id="increment-btn"&gt;Increase&lt;/button&gt;
+&lt;button id="reset-btn"&gt;Reset&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  const countDisplay = document.querySelector("#counter-value");
+  const incBtn = document.querySelector("#increment-btn");
+  const resetBtn = document.querySelector("#reset-btn");
+
+  incBtn.addEventListener("click", () => {
+      count++;
+      countDisplay.textContent = count;
+  });
+
+  resetBtn.addEventListener("click", () => {
+      count = 0;
+      countDisplay.textContent = count;
+  });
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <!-- 22. Quiz -->
+    <section id="quiz">
+        <h2>22. Quiz: Test Your JavaScript Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which keyword creates a block-scoped variable that CANNOT be reassigned?</strong><br>
+                <em>Answer:</em> <code>const</code>
+            </li>
+            <br>
+            <li>
+                <strong>What is the result of evaluating <code>typeof []</code> in JavaScript?</strong><br>
+                <em>Answer:</em> <code>"object"</code> (Arrays are specialized objects in JS)
+            </li>
+            <br>
+            <li>
+                <strong>Which array method creates a new array with all elements that pass a test condition?</strong><br>
+                <em>Answer:</em> <code>.filter()</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+        </main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

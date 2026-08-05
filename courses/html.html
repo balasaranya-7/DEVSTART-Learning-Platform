@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Course - DEVSTART</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>&lt;/&gt; DEVSTART</span></a>
+ <a href="../index.html" class="back-link">&larr;Back to dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">HTML Modules</div>
+            <ul class="sidebar-menu">
+               <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to HTML</a></li>
+    <li><a href="#structure">2. HTML Document Structure</a></li>
+    <li><a href="#elements">3. HTML Elements & Tags</a></li>
+    <li><a href="#textformatting">4. Text Formatting</a></li>
+    <li><a href="#linksimages">5. Links & Images</a></li>
+    <li><a href="#lists">6. Lists</a></li>
+    <li><a href="#tables">7. Tables</a></li>
+    <li><a href="#forms">8. Forms & Input Elements</a></li>
+    <li><a href="#semantic">9. Semantic HTML</a></li>
+    <li><a href="#multimedia">10. Multimedia & Iframes</a></li>
+    <li><a href="#project">11. Mini Project</a></li>
+    <li><a href="#quiz">12. Quiz</a></li>
+</ul>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Beginner</span>
+                <h1>HTML5 Fundamentals</h1>
+                <p>Master structural webpage layout, document semantic markup, and web form architecture.</p>
+            </section>
+            <section id="overview">
+<main class="content-container">
+
+    <!-- 1. Introduction to HTML -->
+    <section id="intro">
+        <h2>1. Introduction to HTML</h2>
+        <p>HTML stands for <strong>HyperText Markup Language</strong>. It is the standard markup language used to create and structure content on the World Wide Web.</p>
+        <ul>
+            <li><strong>HyperText:</strong> Text containing links to other pieces of text or pages.</li>
+            <li><strong>Markup Language:</strong> A system of annotations used to define page structure and layout using tags.</li>
+            <li><strong>Role in Web Development:</strong> HTML provides the raw skeleton of a web page. CSS adds visual styling, and JavaScript adds interactive logic.</li>
+        </ul>
+    </section>
+
+    <!-- 2. HTML Document Structure -->
+    <section id="structure">
+        <h2>2. HTML Document Structure</h2>
+        <p>Every HTML5 document requires a standard boilerplate structure so browsers can parse and render the content accurately.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Document Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+    &lt;p&gt;This is a visible paragraph on the web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code>: Informs the browser that this document uses HTML5.</li>
+            <li><code>&lt;html&gt;</code>: The root element containing all web page content.</li>
+            <li><code>&lt;head&gt;</code>: Stores document metadata, character sets, external stylesheets, and title tags.</li>
+            <li><code>&lt;body&gt;</code>: Contains all visible elements shown to website visitors.</li>
+        </ul>
+    </section>
+
+    <!-- 3. HTML Elements & Tags -->
+    <section id="elements">
+        <h2>3. HTML Elements &amp; Tags</h2>
+        <p>An HTML <strong>element</strong> usually consists of an opening tag, content, and a closing tag.</p>
+        <pre><code>&lt;p class="highlight"&gt;This is an HTML element.&lt;/p&gt;</code></pre>
+        <ul>
+            <li><strong>Opening Tag (<code>&lt;p&gt;</code>):</strong> Indicates where the element begins.</li>
+            <li><strong>Attributes (<code>class="highlight"</code>):</strong> Provides extra information or metadata about the element.</li>
+            <li><strong>Closing Tag (<code>&lt;/p&gt;</code>):</strong> Marks where the element ends (uses a forward slash).</li>
+            <li><strong>Void / Self-Closing Tags:</strong> Tags that do not enclose content and do not require closing tags, such as <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, and <code>&lt;input&gt;</code>.</li>
+        </ul>
+    </section>
+
+    <!-- 4. Text Formatting -->
+    <section id="textformatting">
+        <h2>4. Text Formatting</h2>
+        <p>HTML offers specific tags to format text and signal importance to browsers and screen readers.</p>
+        <pre><code>&lt;h1&gt;Heading Level 1&lt;/h1&gt;
+&lt;h6&gt;Heading Level 6&lt;/h6&gt;
+
+&lt;p&gt;This is &lt;strong&gt;important bold text&lt;/strong&gt; and &lt;em&gt;emphasized italic text&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Use &lt;mark&gt;highlighted text&lt;/mark&gt;, &lt;sub&gt;subscript&lt;/sub&gt;, and &lt;sup&gt;superscript&lt;/sup&gt;.&lt;/p&gt;
+&lt;blockquote&gt;"A wise quote goes here."&lt;/blockquote&gt;</code></pre>
+    </section>
+
+    <!-- 5. Links & Images -->
+    <section id="linksimages">
+        <h2>5. Links &amp; Images</h2>
+        <p>Hyperlinks connect pages across the web, while image tags embed visual media into your page layout.</p>
+
+        <h3>Anchor Tag (Links)</h3>
+        <pre><code>&lt;!-- External Link opening in a new browser tab --&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer"&gt;Visit MDN Docs&lt;/a&gt;
+
+&lt;!-- Internal Link scrolling to a page section --&gt;
+&lt;a href="#quiz"&gt;Jump to Quiz&lt;/a&gt;</code></pre>
+
+        <h3>Image Tag</h3>
+        <pre><code>&lt;img src="assets/profile.jpg" alt="A photo of the developer smiling" width="300" height="200"&gt;</code></pre>
+        <p><em>Always provide descriptive <code>alt</code> text for screen reader accessibility and fallback display if the image fails to load.</em></p>
+    </section>
+
+    <!-- 6. Lists -->
+    <section id="lists">
+        <h2>6. Lists</h2>
+        <p>Lists group related items together in structured sequences or bullet points.</p>
+
+        <pre><code>&lt;!-- Unordered List (Bullet Points) --&gt;
+&lt;ul&gt;
+    &lt;li&gt;HTML5&lt;/li&gt;
+    &lt;li&gt;CSS3&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered List (Numbered Sequence) --&gt;
+&lt;ol&gt;
+    &lt;li&gt;Download Code Editor&lt;/li&gt;
+    &lt;li&gt;Write HTML Markup&lt;/li&gt;
+    &lt;li&gt;Open in Browser&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Description List --&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+    </section>
+
+    <!-- 7. Tables -->
+    <section id="tables">
+        <h2>7. Tables</h2>
+        <p>Tables present structured, tabular data organized into rows and columns.</p>
+        <pre><code>&lt;table border="1"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Technology&lt;/th&gt;
+            &lt;th&gt;Role&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;HTML&lt;/td&gt;
+            &lt;td&gt;Structure&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;CSS&lt;/td&gt;
+            &lt;td&gt;Styling&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+    </section>
+
+    <!-- 8. Forms & Input Elements -->
+    <section id="forms">
+        <h2>8. Forms &amp; Input Elements</h2>
+        <p>Forms gather user inputs, choices, and submissions to process or pass to backend servers.</p>
+        <pre><code>&lt;form action="/submit-form" method="POST"&gt;
+    &lt;!-- Text Input with Label --&gt;
+    &lt;label for="username"&gt;Username:&lt;/label&gt;
+    &lt;input type="text" id="username" name="username" placeholder="Enter username" required&gt;
+
+    &lt;!-- Email &amp; Password --&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;!-- Dropdown Select --&gt;
+    &lt;label for="role"&gt;Select Role:&lt;/label&gt;
+    &lt;select id="role" name="role"&gt;
+        &lt;option value="student"&gt;Student&lt;/option&gt;
+        &lt;option value="developer"&gt;Developer&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;!-- Textarea --&gt;
+    &lt;label for="bio"&gt;Bio:&lt;/label&gt;
+    &lt;textarea id="bio" name="bio" rows="4"&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <!-- 9. Semantic HTML -->
+    <section id="semantic">
+        <h2>9. Semantic HTML</h2>
+        <p>Semantic tags describe their actual meaning and purpose to both the developer and the browser, improving SEO and web accessibility.</p>
+        <ul>
+            <li><code>&lt;header&gt;</code>: Displays introductory content, site titles, or navigation links.</li>
+            <li><code>&lt;nav&gt;</code>: Encapsulates page navigation menus.</li>
+            <li><code>&lt;main&gt;</code>: Wraps the dominant, non-repeating core content of a page.</li>
+            <li><code>&lt;section&gt;</code>: Groups related thematic content together.</li>
+            <li><code>&lt;article&gt;</code>: Encloses self-contained content (blog posts, news items).</li>
+            <li><code>&lt;aside&gt;</code>: Holds supplementary sidebar content or ads.</li>
+            <li><code>&lt;footer&gt;</code>: Displays copyright information, links, and contact details.</li>
+        </ul>
+    </section>
+
+    <!-- 10. Multimedia & Iframes -->
+    <section id="multimedia">
+        <h2>10. Multimedia &amp; Iframes</h2>
+        <p>Embed native audio files, videos, or external web pages directly into your page.</p>
+
+        <h3>Audio &amp; Video Tags</h3>
+        <pre><code>&lt;!-- Native Audio Player --&gt;
+&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    Your browser does not support the audio element.
+&lt;/audio&gt;
+
+&lt;!-- Native Video Player --&gt;
+&lt;video width="400" controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;</code></pre>
+
+        <h3>Iframe (Embedded Webpages or Videos)</h3>
+        <pre><code>&lt;iframe src="https://www.example.com" width="100%" height="300" title="Example Embed"&gt;&lt;/iframe&gt;</code></pre>
+    </section>
+
+    <!-- 11. Mini Project -->
+    <section id="project">
+        <h2>11. Mini Project: Developer Profile Card</h2>
+        <p>Combine your HTML knowledge into a structured semantic profile card layout.</p>
+        <pre><code>&lt;article class="profile-card"&gt;
+    &lt;header&gt;
+        &lt;img src="avatar.jpg" alt="Developer Profile Picture" width="100"&gt;
+        &lt;h2&gt;Alex Developer&lt;/h2&gt;
+        &lt;p&gt;Frontend Engineer &amp; Designer&lt;/p&gt;
+    &lt;/header&gt;
+    
+    &lt;section class="bio"&gt;
+        &lt;h3&gt;About Me&lt;/h3&gt;
+        &lt;p&gt;Building accessible, semantic, and modern web applications.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;footer class="contact-links"&gt;
+        &lt;a href="mailto:alex@example.com"&gt;Contact Me&lt;/a&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+    </section>
+
+    <!-- 12. Quiz -->
+    <section id="quiz">
+        <h2>12. Quiz: Test Your HTML Knowledge</h2>
+        <ol>
+            <li>
+                <strong>What does HTML stand for?</strong><br>
+                <em>Answer:</em> HyperText Markup Language
+            </li>
+            <br>
+            <li>
+                <strong>Which element is used to define the main content area of a document?</strong><br>
+                <em>Answer:</em> The <code>&lt;main&gt;</code> tag
+            </li>
+            <br>
+            <li>
+                <strong>Which attribute is essential for making images accessible to screen readers?</strong><br>
+                <em>Answer:</em> The <code>alt</code> attribute
+            </li>
+        </ol>
+    </section>
+
+
+             </main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

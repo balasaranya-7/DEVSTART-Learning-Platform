@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🐍 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Python Modules</div>
+            <ul class="sidebar-menu">
+                <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to Python</a></li>
+    <li><a href="#installation">2. Installation & Setup</a></li>
+    <li><a href="#syntax">3. Python Syntax</a></li>
+    <li><a href="#variables">4. Variables & Data Types</a></li>
+    <li><a href="#operators">5. Operators</a></li>
+    <li><a href="#conditions">6. Conditional Statements</a></li>
+    <li><a href="#loops">7. Loops</a></li>
+    <li><a href="#functions">8. Functions</a></li>
+    <li><a href="#strings">9. Strings</a></li>
+    <li><a href="#lists">10. Lists, Tuples & Sets</a></li>
+    <li><a href="#dictionary">11. Dictionaries</a></li>
+    <li><a href="#oops">12. Object-Oriented Programming (OOP)</a></li>
+    <li><a href="#files">13. File Handling</a></li>
+    <li><a href="#exceptions">14. Exception Handling</a></li>
+    <li><a href="#modules">15. Modules & Packages</a></li>
+    <li><a href="#venv">16. Virtual Environment & pip</a></li>
+    <li><a href="#flask">17. Flask Basics</a></li>
+    <li><a href="#flaskrouting">18. Flask Routing & Templates</a></li>
+    <li><a href="#django">19. Django Basics</a></li>
+    <li><a href="#djangomodels">20. Django Models & Admin Panel</a></li>
+    <li><a href="#fastapi">21. FastAPI Basics</a></li>
+    <li><a href="#restapi">22. Building REST APIs</a></li>
+    <li><a href="#database">23. Database Integration</a></li>
+    <li><a href="#authentication">24. Authentication & Security</a></li>
+    <li><a href="#deployment">25. Deployment</a></li>
+    <li><a href="#project">26. Mini Project</a></li>
+    <li><a href="#interview">27. Interview Questions</a></li>
+    <li><a href="#quiz">28. Quiz</a></li>
+</ul>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>Python & Web Frameworks</h1>
+                <p>Build scalable backend applications using Python, Flask, FastAPI, and Django.</p>
+            </section>
+  <main class="content-container">
+
+    <!-- 1. Introduction to Python -->
+    <section id="intro">
+        <h2>1. Introduction to Python</h2>
+        <p>Python is a high-level, interpreted, general-purpose programming language known for its readability and elegant syntax.</p>
+        <ul>
+            <li><strong>Interpreted:</strong> Code is executed line-by-line, making debugging and prototyping fast.</li>
+            <li><strong>Dynamically Typed:</strong> You do not need to declare variable types explicitly; Python determines them at runtime.</li>
+            <li><strong>Multi-Paradigm:</strong> Supports procedural, object-oriented, and functional programming styles.</li>
+            <li><strong>Versatile Ecosystem:</strong> Widely used in web development, data science, machine learning, automation, and scripting.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Installation & Setup -->
+    <section id="installation">
+        <h2>2. Installation &amp; Setup</h2>
+        <p>Download Python from the official website (python.org). Ensure you check the option <strong>"Add Python to PATH"</strong> during installation.</p>
+        <pre><code># Verify Python installation in terminal / Command Prompt
+python --version
+# or on macOS/Linux
+python3 --version
+
+# Run an interactive Python shell
+python</code></pre>
+    </section>
+
+    <!-- 3. Python Syntax -->
+    <section id="syntax">
+        <h2>3. Python Syntax</h2>
+        <p>Python relies on clean syntax and strict whitespace indentation instead of curly braces <code>{}</code> or semicolons.</p>
+        <pre><code># Comments start with a hash symbol (#)
+"""
+Multi-line strings can also be used
+as multi-line comments or docstrings.
+"""
+
+# Indentation defines code blocks (4 spaces recommended)
+if True:
+    print("Indented block executed")</code></pre>
+    </section>
+
+    <!-- 4. Variables & Data Types -->
+    <section id="variables">
+        <h2>4. Variables &amp; Data Types</h2>
+        <p>Variables are created automatically when you assign a value to them using the assignment operator (<code>=</code>).</p>
+        <pre><code># Built-in Primitive Data Types
+age = 25                    # int
+price = 19.99               # float
+name = "Alice"              # str
+is_active = True            # bool
+data = None                 # NoneType
+
+# Check data type at runtime
+print(type(price))          # Output: &lt;class 'float'&gt;</code></pre>
+    </section>
+
+    <!-- 5. Operators -->
+    <section id="operators">
+        <h2>5. Operators</h2>
+        <p>Operators allow you to perform arithmetic, comparisons, and logical evaluations on values.</p>
+        <pre><code># Arithmetic
+total = 10 + 5 * 2          # 20
+power = 2 ** 3              # 8 (Exponentiation)
+floor_div = 10 // 3         # 3 (Floor division)
+
+# Comparison & Logical
+is_valid = (10 &gt; 5) and (3 != 4)  # True
+in_list = "a" in "apple"          # True (Membership operator)</code></pre>
+    </section>
+
+    <!-- 6. Conditional Statements -->
+    <section id="conditions">
+        <h2>6. Conditional Statements</h2>
+        <p>Control the execution flow of your program using <code>if</code>, <code>elif</code>, and <code>else</code> keywords.</p>
+        <pre><code>score = 85
+
+if score &gt;= 90:
+    print("Grade: A")
+elif score &gt;= 80:
+    print("Grade: B")
+else:
+    print("Grade: C")
+
+# Short-hand Ternary Operator
+status = "Adult" if score &gt;= 18 else "Minor"</code></pre>
+    </section>
+
+    <!-- 7. Loops -->
+    <section id="loops">
+        <h2>7. Loops</h2>
+        <p>Iterate over sequences or repeat blocks of code while conditions remain true.</p>
+        <pre><code># For Loop over a range
+for i in range(3):
+    print(f"Iteration: {i}")
+
+# While Loop
+count = 3
+while count &gt; 0:
+    print(count)
+    count -= 1
+
+# Loop Control: break and continue
+for num in range(10):
+    if num == 2:
+        continue  # Skip 2
+    if num == 5:
+        break     # Exit loop at 5
+    print(num)</code></pre>
+    </section>
+
+    <!-- 8. Functions -->
+    <section id="functions">
+        <h2>8. Functions</h2>
+        <p>Functions organize reusable blocks of code using the <code>def</code> keyword.</p>
+        <pre><code># Standard Function with default arguments and docstring
+def greet(user="Guest"):
+    """Returns a personalized greeting message."""
+    return f"Hello, {user}!"
+
+# Function accepting arbitrary arguments (*args, **kwargs)
+def calculate_sum(*numbers):
+    return sum(numbers)
+
+# Lambda Function (Anonymous one-liner)
+square = lambda x: x * x
+
+print(greet("Sarah"))
+print(calculate_sum(1, 2, 3, 4))
+print(square(5))</code></pre>
+    </section>
+
+    <!-- 9. Strings -->
+    <section id="strings">
+        <h2>9. Strings</h2>
+        <p>Strings are immutable sequences of Unicode characters with rich built-in formatting methods.</p>
+        <pre><code>text = "  Python Web Development  "
+
+print(text.strip())                  # Removes padding whitespace
+print(text.lower())                  # Converts to lowercase
+print(text.replace("Web", "API"))    # Replaces substring
+print(text.split())                  # Splits into list: ['Python', 'Web', 'Development']
+
+# f-String Interpolation
+version = 3.12
+print(f"Running Python version {version:.1f}")</code></pre>
+    </section>
+
+    <!-- 10. Lists, Tuples & Sets -->
+    <section id="lists">
+        <h2>10. Lists, Tuples &amp; Sets</h2>
+        <p>Python provides built-in collection types with different ordering, mutability, and uniqueness rules.</p>
+        <pre><code># List: Mutable, ordered, allows duplicates
+fruits = ["apple", "banana"]
+fruits.append("cherry")
+
+# Tuple: Immutable, ordered, allows duplicates
+coordinates = (10.0, 20.0)
+
+# Set: Mutable, unordered, unique elements only
+unique_ids = {101, 102, 101}  # Automatically reduces to {101, 102}
+
+# List Comprehension (Pythonic creation)
+squares = [x**2 for x in range(5)]  # [0, 1, 4, 9, 16]</code></pre>
+    </section>
+
+    <!-- 11. Dictionaries -->
+    <section id="dictionary">
+        <h2>11. Dictionaries</h2>
+        <p>Dictionaries store data in ordered key-value pairs (as of Python 3.7+).</p>
+        <pre><code>student = {
+    "name": "Alex",
+    "role": "Developer",
+    "skills": ["Python", "SQL"]
+}
+
+# Accessing & updating
+print(student.get("name"))        # "Alex" (Safe access)
+student["role"] = "Lead Dev"      # Update value
+student["email"] = "alex@dev.com" # Add new key-value pair
+
+# Iterating over key-value pairs
+for key, value in student.items():
+    print(f"{key}: {value}")</code></pre>
+    </section>
+
+    <!-- 12. Object-Oriented Programming (OOP) -->
+    <section id="oops">
+        <h2>12. Object-Oriented Programming (OOP)</h2>
+        <p>OOP models real-world entities using classes (blueprints) and objects (instances).</p>
+        <pre><code>class Employee:
+    # Constructor
+    def __init__(self, name, salary):
+        self.name = name          # Public attribute
+        self._salary = salary     # Protected attribute
+
+    # Method
+    def get_details(self):
+        return f"Employee: {self.name}, Salary: ${self._salary}"
+
+# Inheritance
+class Manager(Employee):
+    def __init__(self, name, salary, department):
+        super().__init__(name, salary)
+        self.department = department
+
+mgr = Manager("Elena", 95000, "Engineering")
+print(mgr.get_details())</code></pre>
+    </section>
+
+    <!-- 13. File Handling -->
+    <section id="files">
+        <h2>13. File Handling</h2>
+        <p>Use the context manager <code>with</code> statement to safely open, read, write, and close files automatically.</p>
+        <pre><code># Writing to a file
+with open("notes.txt", "w") as file:
+    file.write("Hello, World!\nLearning Python File I/O.")
+
+# Reading from a file line-by-line
+with open("notes.txt", "r") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+    </section>
+
+    <!-- 14. Exception Handling -->
+    <section id="exceptions">
+        <h2>14. Exception Handling</h2>
+        <p>Handle runtime errors gracefully using <code>try</code>, <code>except</code>, <code>else</code>, and <code>finally</code> blocks.</p>
+        <pre><code>try:
+    result = 10 / int(input("Enter divisor: "))
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero!")
+except ValueError:
+    print("Error: Please enter a valid integer!")
+else:
+    print(f"Calculation Successful: {result}")
+finally:
+    print("Execution completed.")</code></pre>
+    </section>
+
+    <!-- 15. Modules & Packages -->
+    <section id="modules">
+        <h2>15. Modules &amp; Packages</h2>
+        <p>Modules are single <code>.py</code> files containing functions/classes. Packages are directories containing an <code>__init__.py</code> file.</p>
+        <pre><code># Importing built-in standard library modules
+import math
+from datetime import datetime
+
+print(math.sqrt(16))               # 4.0
+print(datetime.now().strftime("%Y-%m-%d"))
+
+# Importing custom module (e.g. math_utils.py)
+# from math_utils import add_numbers</code></pre>
+    </section>
+
+    <!-- 16. Virtual Environment & pip -->
+    <section id="venv">
+        <h2>16. Virtual Environment &amp; pip</h2>
+        <p>Virtual environments isolate dependencies per project, preventing conflicts across different projects.</p>
+        <pre><code># Create a virtual environment named 'venv'
+python -m venv venv
+
+# Activate Virtual Environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+
+# Install third-party packages using pip
+pip install requests flask django
+
+# Export & Install dependencies
+pip freeze &gt; requirements.txt
+pip install -r requirements.txt</code></pre>
+    </section>
+
+    <!-- 17. Flask Basics -->
+    <section id="flask">
+        <h2>17. Flask Basics</h2>
+        <p>Flask is a lightweight WSGI micro web framework designed for fast prototyping and simplicity.</p>
+        <pre><code># Install: pip install flask
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello from Flask Web Server!"
+
+if __name__ == "__main__":
+    app.run(debug=True)</code></pre>
+    </section>
+
+    <!-- 18. Flask Routing & Templates -->
+    <section id="flaskrouting">
+        <h2>18. Flask Routing &amp; Templates</h2>
+        <p>Flask routes accept dynamic parameters and render Jinja2 HTML templates.</p>
+        <pre><code>from flask import Flask, render_template
+
+app = Flask(__name__)
+
+# Dynamic URL routing
+@app.route("/user/&lt;username&gt;")
+def show_user(username):
+    # Passes data to templates/profile.html
+    return render_template("profile.html", name=username)</code></pre>
+    </section>
+
+    <!-- 19. Django Basics -->
+    <section id="django">
+        <h2>19. Django Basics</h2>
+        <p>Django is a high-level, "batteries-included" web framework following the Model-View-Template (MVT) architecture.</p>
+        <pre><code># Install & initialize Django project
+pip install django
+django-admin startproject myproject
+cd myproject
+python manage.py startapp myapp
+
+# Run development server
+python manage.py runserver</code></pre>
+    </section>
+
+    <!-- 20. Django Models & Admin Panel -->
+    <section id="djangomodels">
+        <h2>20. Django Models &amp; Admin Panel</h2>
+        <p>Django's Object-Relational Mapper (ORM) maps Python classes directly to database tables.</p>
+        <pre><code># myapp/models.py
+from django.db import models
+
+class Article(models.Model):
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+# Commands to create database tables
+# python manage.py makemigrations
+# python manage.py migrate
+# python manage.py createsuperuser</code></pre>
+    </section>
+
+    <!-- 21. FastAPI Basics -->
+    <section id="fastapi">
+        <h2>21. FastAPI Basics</h2>
+        <p>FastAPI is a modern, ultra-fast web framework for building APIs with Python 3.8+ using standard type hints.</p>
+        <pre><code># Install: pip install fastapi uvicorn
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"status": "success", "message": "FastAPI Server Running"}
+
+# Run with: uvicorn main:app --reload</code></pre>
+    </section>
+
+    <!-- 22. Building REST APIs -->
+    <section id="restapi">
+        <h2>22. Building REST APIs</h2>
+        <p>FastAPI automatically validates request data using Pydantic schemas and generates OpenAPI (Swagger) documentation.</p>
+        <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+
+class Item(BaseModel):
+    name: str
+    price: float
+    is_offer: bool = False
+
+app = FastAPI()
+
+@app.post("/items/")
+def create_item(item: Item):
+    return {"message": f"Item '{item.name}' created", "data": item}</code></pre>
+    </section>
+
+    <!-- 23. Database Integration -->
+    <section id="database">
+        <h2>23. Database Integration</h2>
+        <p>Connect Python applications to relational databases (SQLite, PostgreSQL, MySQL) using SQLAlchemy ORM or native drivers.</p>
+        <pre><code>import sqlite3
+
+# Connect to database (or create if missing)
+conn = sqlite3.connect("app.db")
+cursor = conn.cursor()
+
+# Execute SQL query
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+)
+""")
+
+cursor.execute("INSERT INTO users (name) VALUES ('Alice')")
+conn.commit()
+conn.close()</code></pre>
+    </section>
+
+    <!-- 24. Authentication & Security -->
+    <section id="authentication">
+        <h2>24. Authentication &amp; Security</h2>
+        <p>Secure web APIs using JSON Web Tokens (JWT) and password hashing libraries like <code>passlib</code> or <code>bcrypt</code>.</p>
+        <pre><code># Example: Password hashing concept
+import hashlib
+
+def hash_password(password: str) -&gt; str:
+    # Always use salted hashes like bcrypt/argon2 in production
+    return hashlib.sha256(password.encode()).hexdigest()
+
+hashed = hash_password("MySecretPass123")
+print(f"Stored Hash: {hashed}")</code></pre>
+    </section>
+
+    <!-- 25. Deployment -->
+    <section id="deployment">
+        <h2>25. Deployment</h2>
+        <p>Deploy Python web applications to production servers (AWS, DigitalOcean, Heroku, Render) using WSGI/ASGI servers.</p>
+        <ul>
+            <li><strong>WSGI Server (Flask/Django):</strong> Gunicorn or uWSGI behind an Nginx reverse proxy.</li>
+            <li><strong>ASGI Server (FastAPI):</strong> Uvicorn or Hypercorn.</li>
+            <li><strong>Containerization:</strong> Use Docker to bundle the application, Python runtime, and system dependencies into a single container image.</li>
+        </ul>
+    </section>
+
+    <!-- 26. Mini Project -->
+    <section id="project">
+        <h2>26. Mini Project: Command-Line Task Manager</h2>
+        <p>A fully functional CLI task manager storing tasks in memory.</p>
+
+        <pre><code>class TaskManager:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, title):
+        self.tasks.append({"id": len(self.tasks) + 1, "title": title, "done": False})
+        print(f"Added task: '{title}'")
+
+    def show_tasks(self):
+        print("\n--- YOUR TASKS ---")
+        for t in self.tasks:
+            status = "✓" if t["done"] else "✗"
+            print(f"[{status}] {t['id']}. {t['title']}")
+
+# Demo execution
+tm = TaskManager()
+tm.add_task("Prepare for Python Exam")
+tm.add_task("Build FastAPI Endpoint")
+tm.show_tasks()</code></pre>
+    </section>
+
+    <!-- 27. Interview Questions -->
+    <section id="interview">
+        <h2>27. Interview Questions</h2>
+        <ol>
+            <li>
+                <strong>What is the difference between shallow copy and deep copy in Python?</strong><br>
+                <em>Answer:</em> A shallow copy (<code>copy.copy()</code>) constructs a new object but inserts references to the original nested objects. A deep copy (<code>copy.deepcopy()</code>) recursively copies all nested objects, duplicating everything completely.
+            </li>
+            <br>
+            <li>
+                <strong>What is the GIL (Global Interpreter Lock)?</strong><br>
+                <em>Answer:</em> The GIL is a mutex in CPython that allows only one native thread to execute Python bytecode at a time, ensuring thread safety for memory management.
+            </li>
+            <br>
+            <li>
+                <strong>What are decorators in Python?</strong><br>
+                <em>Answer:</em> Decorators are functions that take another function as an argument, extend its behavior without modifying it directly, and return a new function (prefixed with <code>@decorator_name</code>).
+            </li>
+        </ol>
+    </section>
+
+    <!-- 28. Quiz -->
+    <section id="quiz">
+        <h2>28. Quiz: Test Your Python Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which collection type is IMMUTABLE: List, Set, or Tuple?</strong><br>
+                <em>Answer:</em> Tuple
+            </li>
+            <br>
+            <li>
+                <strong>Which HTTP method does FastAPI's <code>@app.post()</code> handle?</strong><br>
+                <em>Answer:</em> POST method (used for creating resources)
+            </li>
+            <br>
+            <li>
+                <strong>What keyword is used to create a virtual environment in Python's standard library?</strong><br>
+                <em>Answer:</em> <code>venv</code> (e.g., <code>python -m venv myenv</code>)
+            </li>
+        </ol>
+    </section>
+
+</main>
+      
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

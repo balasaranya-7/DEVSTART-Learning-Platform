@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVSTART - Master Modern Web Development</title>
+    <script>
+        // Apply saved theme immediately to avoid a flash of the wrong theme
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) { /* localStorage unavailable — silently fall back to light theme */ }
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        #roadmapDetail {
+            display: none;
+        }
+
+        .back-btn {
+            margin-bottom: 24px;
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding-left: 44px;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 6px;
+            bottom: 6px;
+            width: 3px;
+            border-radius: 3px;
+            background: linear-gradient(to bottom, #df3fb4, rgba(207, 38, 161, 0.12));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item .course-card {
+            width: 100%;
+            cursor: default;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -44px;
+            top: 4px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #c62cb2;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            box-shadow: 0 0 0 4px rgba(161, 48, 196, 0.15);
+            z-index: 1;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .timeline-tag {
+            background: rgba(209, 18, 234, 0.12);
+            color: #f755e7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .timeline-project {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+
+        .timeline-project strong {
+            color: #df27df;
+        }
+
+        @media (max-width: 600px) {
+            .roadmap-timeline {
+                padding-left: 34px;
+            }
+            .timeline-dot {
+                left: -34px;
+                width: 28px;
+                height: 28px;
+                font-size: 0.65rem;
+            }
+        }
+
+        [data-theme="dark"] .roadmap-timeline::before {
+            background: linear-gradient(to bottom, #A855F7, rgba(168, 85, 247, 0.12));
+        }
+
+        [data-theme="dark"] .timeline-dot {
+            background: #A855F7;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.20);
+        }
+
+        [data-theme="dark"] .timeline-tag {
+            background: rgba(168, 85, 247, 0.18);
+            color: #D8B4FE;
+        }
+
+        [data-theme="dark"] .timeline-project strong {
+            color: #C084FC;
+        }
+    </style>
+</head>
+<body onload="showHome()">
+
+    <header>
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>DEVSTART</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showHome()">HOME</a></li>
+                <li><a href="#" onclick="showAbout()">ABOUT</a></li>
+                <li><a href="#" onclick="showCourses()">COURSES</a></li>
+                <li><a href="#" onclick="showRoadmap()">ROADMAP</a></li>
+                <li><a href="#" onclick="showFeedback()">FEEDBACK</a></li>
+                <li><a href="#" onclick="showContact()">CONTACT</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                <span class="theme-icon moon" aria-hidden="true">🌙</span>
+                <span class="theme-icon sun" aria-hidden="true">☀️</span>
+            </button>
+            <button class="login-btn" onclick="openLogin()">Login</button>
+        </div>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section class="hello" id="homeSection">
+        <div class="hero-float-icon icon-1" aria-hidden="true">💻</div>
+        <div class="hero-float-icon icon-2" aria-hidden="true">⚡</div>
+        <div class="hello-content">
+                        <h1>Hello,<br>Welcome to DEVSTART</h1>
+              <p>A modern platform created to help beginners start their journey in developing stunning websites and
+                powerful web applications.</p>
+            <button class="login-btn explore-btn" onclick="showCourses()">Explore Courses</button>
+            <section id="courses" class="courses-container">
+    <h2>Our Courses</h2>
+       </section>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section class="courses-section" id="coursesSection">
+        <div class="section-header">
+            <h1>Explore Our Courses</h1>
+            <p>Comprehensive, interactive roadmaps designed to take you from total beginner to industry-ready developer.</p>
+
+            <div class="search-filter-box">
+                <input type="text" id="courseSearch" placeholder="Search technologies 🔍...." onkeyup="filterCourses()">
+            </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+            <!-- 1. HTML -->
+            <div class="course-card" data-title="html frontend structural tags forms">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">&lt;/&gt;</div>
+                <h3>HTML5</h3>
+                <p>Master structural web standards, semantic markup, web forms, and accessibility rules.</p>
+                <div class="card-meta"><span>⏱️ 5 Hours</span><span>📖 12 Lessons</span></div>
+                <a href="courses/html.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 2. CSS -->
+            <div class="course-card" data-title="css styling frontend grid flexbox">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">🎨</div>
+                <h3>CSS3 & Styling</h3>
+                <p>Style responsive layouts with Flexbox, CSS Grid, variables, transitions, and animations.</p>
+                <div class="card-meta"><span>⏱️ 8 Hours</span><span>📖 18 Lessons</span></div>
+                <a href="courses/css.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 3. JavaScript -->
+            <div class="course-card" data-title="javascript js frontend dynamic dom es6">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">⚡</div>
+                <h3>JavaScript (ES6+)</h3>
+                <p>Build interactive web pages, manipulate the DOM, handle async operations, and call APIs.</p>
+                <div class="card-meta"><span>⏱️ 14 Hours</span><span>📖 22 Lessons</span></div>
+                <a href="courses/javascript.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 4. Bootstrap -->
+            <div class="course-card" data-title="bootstrap css frontend UI components">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">🅱️</div>
+                <h3>Bootstrap 5</h3>
+                <p>Build responsive mobile-first sites quickly with utility classes and components.</p>
+                <div class="card-meta"><span>⏱️ 4 Hours</span><span>📖 8 Lessons</span></div>
+                <a href="courses/bootstrap.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 5. Git & GitHub -->
+            <div class="course-card" data-title="git github version control devops">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">🐙</div>
+                <h3>Git & GitHub</h3>
+                <p>Track code history, manage feature branches, collaborate with teams, and host repositories.</p>
+                <div class="card-meta"><span>⏱️ 6 Hours</span><span>📖 10 Lessons</span></div>
+                <a href="courses/git-github.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 6. React -->
+            <div class="course-card" data-title="react frontend framework jsx hooks state">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">⚛️</div>
+                <h3>React.js</h3>
+                <p>Construct component-driven web applications with modern state management and hooks.</p>
+                <div class="card-meta"><span>⏱️ 16 Hours</span><span>📖 25 Lessons</span></div>
+                <a href="courses/react.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 7. Python -->
+            <div class="course-card" data-title="python backend flask fastapi django">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">🐍</div>
+                <h3>Python & Web Frameworks</h3>
+                <p>Master core Python alongside web frameworks like Flask, FastAPI, and Django.</p>
+                <div class="card-meta"><span>⏱️ 18 Hours</span><span>📖 28 Lessons</span></div>
+                <a href="courses/python.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 8. SQL -->
+            <div class="course-card" data-title="sql database relational query postgresql mysql">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">🗄️</div>
+                <h3>SQL Databases</h3>
+                <p>Learn relational database design, complex queries, indexing, and joins.</p>
+                <div class="card-meta"><span>⏱️ 8 Hours</span><span>📖 14 Lessons</span></div>
+                <a href="courses/sql.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 9. Node.js -->
+            <div class="course-card" data-title="nodejs backend runtime server">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">🟢</div>
+                <h3>Node.js</h3>
+                <p>Run server-side JavaScript, interact with file systems, and handle network protocols.</p>
+                <div class="card-meta"><span>⏱️ 10 Hours</span><span>📖 16 Lessons</span></div>
+                <a href="courses/nodejs.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 10. Express.js -->
+            <div class="course-card" data-title="express backend server middleware framework">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">🚂</div>
+                <h3>Express.js</h3>
+                <p>Build lightweight web servers, middleware pipelines, and scalable APIs.</p>
+                <div class="card-meta"><span>⏱️ 8 Hours</span><span>📖 12 Lessons</span></div>
+                <a href="courses/express.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 11. MongoDB -->
+            <div class="course-card" data-title="mongodb database nosql mongoose document">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">🍃</div>
+                <h3>MongoDB & Mongoose</h3>
+                <p>Store schema-less JSON documents and query collections using Mongoose schemas.</p>
+                <div class="card-meta"><span>⏱️ 8 Hours</span><span>📖 12 Lessons</span></div>
+                <a href="courses/mongodb.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 12. REST APIs -->
+            <div class="course-card" data-title="rest api backend HTTP json endpoints">
+                <div class="card-badge intermediate">Intermediate</div>
+                <div class="card-icon">🔌</div>
+                <h3>REST API Architecture</h3>
+                <p>Design RESTful Web APIs, handle status codes, authentication, and payload formats.</p>
+                <div class="card-meta"><span>⏱️ 7 Hours</span><span>📖 11 Lessons</span></div>
+                <a href="courses/rest-api.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 13. Deployment -->
+            <div class="course-card" data-title="deployment cloud vercel netlify render devops">
+                <div class="card-badge beginner">Beginner</div>
+                <div class="card-icon">☁️</div>
+                <h3>Deployment & Cloud</h3>
+                <p>Host dynamic apps live using platforms like Vercel, Netlify, Render, and GitHub Pages.</p>
+                <div class="card-meta"><span>⏱️ 5 Hours</span><span>📖 9 Lessons</span></div>
+                <a href="courses/deployment.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+
+            <!-- 14. AI Tools -->
+            <div class="course-card" data-title="ai developer tools copilot cursor windsurf ChatGPT">
+                <div class="card-badge advanced">Advanced</div>
+                <div class="card-icon">🤖</div>
+                <h3>AI Developer Tools</h3>
+                <p>Leverage Copilot, Cursor, Windsurf, ChatGPT, and Claude to boost your developer workflow.</p>
+                <div class="card-meta"><span>⏱️ 6 Hours</span><span>📖 10 Lessons</span></div>
+                <a href="courses/ai-tools.html" class="course-link-btn">Start Learning &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="aboutSection">
+        <div class="about-content">
+           
+<h1>About DEVSTART</h1>
+
+<h2>Welcome to DEVSTART</h2>
+
+<p>
+<strong>DEVSTART</strong> is a modern online learning platform created to help beginners and aspiring developers
+learn web development in a simple, practical, and interactive way. Our platform is designed for students,
+self-learners, and anyone who wants to build a successful career in software development. Whether you are
+writing your first line of code or building your first full-stack application, DEVSTART provides the guidance
+and resources needed to achieve your goals.
+</p>
+
+
+<h2>Our Mission</h2>
+
+<p>
+Our mission is to make quality programming education accessible to everyone. We believe that learning to
+code should be simple, engaging, and enjoyable. By providing structured courses, practical examples,
+and real-world projects, we help learners build confidence and become industry-ready developers.
+</p>
+
+
+<h2>What We Offer</h2>
+
+<p>
+DEVSTART provides a carefully designed Full Stack Web Development roadmap that helps learners progress
+from beginner to advanced levels. Our curriculum covers both frontend and backend technologies, ensuring
+that students gain complete knowledge of modern web development.
+</p>
+
+<ul>
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+<li>Bootstrap 5</li>
+<li>Git & GitHub</li>
+<li>React.js</li>
+<li>Python & Web Frameworks</li>
+<li>SQL & Databases</li>
+<li>Node.js</li>
+<li>Express.js</li>
+<li>MongoDB & Mongoose</li>
+<li>REST APIs</li>
+<li>Deployment</li>
+<li>AI Tools for Developers</li>
+</ul>
+
+<h2>Our Learning Approach</h2>
+
+<p>
+Every course on DEVSTART follows a step-by-step learning approach. We begin with the fundamentals,
+gradually introduce intermediate concepts, and finally move towards advanced topics with practical
+implementations. This structured roadmap ensures that learners understand every concept before moving
+to the next level.
+</p>
+
+<p>
+Each lesson contains simple explanations, code examples, important notes, best practices, interview
+questions, quizzes, assignments, and mini projects that help reinforce learning.
+</p>
+
+<h2>Hands-On Learning</h2>
+
+<p>
+We strongly believe that the best way to learn programming is by writing code. Every topic in DEVSTART
+includes practical coding examples that learners can practice and experiment with. Instead of memorizing
+concepts, students learn by building real applications and solving real-world problems.
+</p>
+
+<h2>Why Choose DEVSTART?</h2>
+
+<ul>
+<li>Beginner-friendly explanations.</li>
+<li>Well-structured learning path.</li>
+<li>Real-world coding examples.</li>
+<li>Hands-on projects and assignments.</li>
+<li>Interview preparation.</li>
+<li>Responsive and modern learning experience.</li>
+<li>Practical Full Stack Development curriculum.</li>
+<li>Learn at your own pace.</li>
+</ul>
+
+<h2>Who Can Learn?</h2>
+
+<p>
+DEVSTART is suitable for school students, college students, beginners, self-learners, career changers,
+freelancers, and anyone interested in learning web development. No prior programming knowledge is
+required to start your journey with us.
+</p>
+
+
+<h2>Our Commitment</h2>
+
+<p>
+We are committed to providing high-quality educational content that is easy to understand, regularly
+updated, and aligned with modern industry standards. Our goal is to help every learner gain practical
+skills that can be applied in real-world software development.
+</p>
+
+<h2>Join the DEVSTART Community</h2>
+
+<p>
+Start your journey with DEVSTART today and take your first step towards becoming a skilled Full Stack
+Developer. Learn modern technologies, build real-world projects, strengthen your programming skills,
+and grow your confidence with every lesson. Your development journey starts here.
+</p>
+
+        </div>
+    </section>
+
+
+<!-- ROADMAP SECTION -->
+<section class="courses-section" id="roadmapSection">
+
+    <!-- ===== LIST VIEW: career cards (default) ===== -->
+    <div id="roadmapListView">
+        <div class="section-header">
+            <h1 class="abc">Developer Career Roadmaps</h1>
+            <p class="abc">Choose your career path and follow a step-by-step roadmap to become an industry-ready developer.</p>
+
+            <div class="search-filter-box">
+                <input type="text" id="roadmapSearch" placeholder="Search roadmap 🔍...." onkeyup="filterRoadmaps()">
+            </div>
+        </div>
+
+        <div class="courses-grid" id="roadmapGrid">
+
+            <!-- 1. Frontend Developer -->
+            <div class="course-card">
+                <span class="badge beginner">BEGINNER</span>
+                <div class="card-icon">💻</div>
+                <h3>Frontend Developer</h3>
+                <p>HTML, CSS, JavaScript, Git, Responsive Web Design & Web Performance.</p>
+                <div class="card-meta">⏱️ 6 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('frontend'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 2. Backend Developer -->
+            <div class="course-card">
+                <span class="badge intermediate">INTERMEDIATE</span>
+                <div class="card-icon">⚙️</div>
+                <h3>Backend Developer</h3>
+                <p>APIs, Databases (SQL/NoSQL), Server Security, Caching & Microservices.</p>
+                <div class="card-meta">⏱️ 6 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('backend'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 3. Full Stack Developer -->
+            <div class="course-card">
+                <span class="badge advanced">ADVANCED</span>
+                <div class="card-icon">🚀</div>
+                <h3>Full Stack Developer</h3>
+                <p>Client & Server Mastery, System Architecture, CI/CD & Cloud Deployment.</p>
+                <div class="card-meta">⏱️ 9 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('fullstack'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 4. Python Full Stack Developer -->
+            <div class="course-card">
+                <span class="badge intermediate">INTERMEDIATE</span>
+                <div class="card-icon">🐍</div>
+                <h3>Python Full Stack Developer</h3>
+                <p>Python, Django, FastAPI, PostgreSQL, HTML/CSS & React Integration.</p>
+                <div class="card-meta">⏱️ 7 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('python-fullstack'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 5. Java Full Stack Developer -->
+            <div class="course-card">
+                <span class="badge advanced">ADVANCED</span>
+                <div class="card-icon">☕</div>
+                <h3>Java Full Stack Developer</h3>
+                <p>Core Java, Spring Boot, Hibernate, MySQL, Microservices & Angular/React.</p>
+                <div class="card-meta">⏱️ 8 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('java-fullstack'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 6. UI/UX Designer -->
+            <div class="course-card">
+                <span class="badge beginner">BEGINNER</span>
+                <div class="card-icon">🎨</div>
+                <h3>UI/UX Designer</h3>
+                <p>Wireframing, Figma, Design Systems, HTML/CSS, Tailwind & Prototyping.</p>
+                <div class="card-meta">⏱️ 4 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('uiux'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 7. DevOps Engineer -->
+            <div class="course-card">
+                <span class="badge advanced">ADVANCED</span>
+                <div class="card-icon">♾️</div>
+                <h3>DevOps Engineer</h3>
+                <p>Linux, Docker, Kubernetes, Terraform, CI/CD Pipelines & Monitoring.</p>
+                <div class="card-meta">⏱️ 7 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('devops'); return false;">View Roadmap →</a>
+            </div>
+
+            <!-- 8. Cloud Engineer -->
+            <div class="course-card">
+                <span class="badge intermediate">INTERMEDIATE</span>
+                <div class="card-icon">☁️</div>
+                <h3>Cloud Engineer</h3>
+                <p>AWS / Azure Services, IAM, Serverless, Cloud Architecture & VPC Networking.</p>
+                <div class="card-meta">⏱️ 6 Months</div>
+                <a href="#" class="roadmap-btn" onclick="showRoadmapDetail('cloud'); return false;">View Roadmap →</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== DETAIL VIEW: vertical timeline for the selected role ===== -->
+    <div class="roadmap-detail" id="roadmapDetail">
+        <button class="login-btn back-btn" onclick="backToRoadmaps()">← Back to Roadmaps</button>
+
+        <div class="section-header">
+            <h1 id="roadmapDetailTitle"></h1>
+            <p id="roadmapDetailSubtitle"></p>
+        </div>
+
+        <div class="roadmap-timeline" id="roadmapTimeline"></div>
+    </div>
+
+</section>
+
+
+    <!-- FEEDBACK SECTION -->
+    <section class="feedback-section" id="feedbackSection">
+        <div class="feedback-container">
+            <h1>Platform Feedback</h1>
+            <p>Have suggestions? Share your feedback to help us improve DEVSTART.</p>
+            <form onsubmit="event.preventDefault(); alert('Thank you for your feedback!'); showHome();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <textarea placeholder="Write your feedback..." rows="4" required></textarea>
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contactSection">
+        <div class="contact-container">
+            <h1>Contact Us</h1>
+            <p>Get in touch with the DEVSTART support team.</p>
+            <div class="contact-info">
+                <p>📧 <b>support@devstart.io</b></p>
+                <p>📞 <b>+91 8790192908</b></p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Message Sent!'); showHome();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="How can we help you?" rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section class="login-section" id="loginSection">
+        <div class="login-container">
+            <h1>Login to DEVSTART</h1>
+            <form onsubmit="event.preventDefault(); alert('Logged in successfully!'); showHome();">
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">LOGIN</button>
+                <p class="switch-link">Don't have an account? <a href="#" onclick="openRegister()">Register here</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- REGISTER SECTION -->
+    <section class="register-section" id="registerSection">
+        <div class="register-container">
+            <h1>Create an Account</h1>
+            <form onsubmit="event.preventDefault(); alert('Account registered!'); openLogin();">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Create Account</button>
+                <p class="switch-link">Already registered? <a href="#" onclick="openLogin()">LOGIN here</a></p>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+    <script>
+        const roadmapData = {
+            frontend: {
+                title: "Frontend Developer Roadmap",
+                subtitle: "A 6-month path to becoming a job-ready Frontend Developer.",
+                months: [
+                    { title: "HTML & CSS", icon: "📄", desc: "Learn semantic HTML5 structure and CSS3 fundamentals including the box model, positioning, and responsive basics.", duration: "1 Month", tech: ["HTML5", "CSS3", "Flexbox"], project: "Personal bio page with a responsive layout.", skills: ["Semantic markup", "Responsive basics", "Styling fundamentals"] },
+                    { title: "JavaScript (ES6+)", icon: "⚡", desc: "Understand core JavaScript, DOM manipulation, events, and modern ES6+ syntax.", duration: "1 Month", tech: ["JavaScript", "DOM", "ES6+"], project: "Interactive to-do list with local state.", skills: ["DOM manipulation", "Event handling", "ES6 syntax"] },
+                    { title: "Bootstrap, Git & GitHub", icon: "🅱️", desc: "Speed up UI building with Bootstrap and learn version control for collaborative development.", duration: "1 Month", tech: ["Bootstrap 5", "Git", "GitHub"], project: "Responsive landing page hosted on GitHub Pages.", skills: ["Grid systems", "Git workflow", "Repository hosting"] },
+                    { title: "React.js", icon: "⚛️", desc: "Build component-driven UIs using React, hooks, and client-side state management.", duration: "1 Month", tech: ["React", "JSX", "Hooks"], project: "React-based product catalog with filtering.", skills: ["Component architecture", "Hooks", "State management"] },
+                    { title: "REST APIs & Deployment", icon: "🔌", desc: "Consume REST APIs from the frontend and deploy live projects to the cloud.", duration: "1 Month", tech: ["REST APIs", "Fetch/Axios", "Netlify/Vercel"], project: "Weather app consuming a public API, deployed live.", skills: ["API integration", "Async data fetching", "Deployment"] },
+                    { title: "Portfolio & Interview Prep", icon: "🎯", desc: "Build a capstone portfolio project and prepare for technical interviews.", duration: "1 Month", tech: ["Portfolio", "Mock Interviews"], project: "Full personal developer portfolio website.", skills: ["Portfolio building", "Interview readiness", "Project polish"] }
+                ]
+            },
+            backend: {
+                title: "Backend Developer Roadmap",
+                subtitle: "A 6-month path to becoming a job-ready Backend Developer.",
+                months: [
+                    { title: "Node.js Fundamentals", icon: "🟢", desc: "Learn the Node.js runtime, modules, the file system, and asynchronous JavaScript.", duration: "1 Month", tech: ["Node.js", "npm", "Async/Await"], project: "Command-line file manager tool.", skills: ["Async JavaScript", "npm ecosystem", "Server-side JS"] },
+                    { title: "Express.js", icon: "🚂", desc: "Build web servers with Express, including routing and middleware pipelines.", duration: "1 Month", tech: ["Express.js", "Routing", "Middleware"], project: "Blog REST API with CRUD endpoints.", skills: ["Middleware design", "Routing", "API structuring"] },
+                    { title: "SQL Databases", icon: "🗄️", desc: "Design relational schemas and write complex SQL queries with joins and indexing.", duration: "1 Month", tech: ["SQL", "PostgreSQL/MySQL", "Joins"], project: "Library management database schema.", skills: ["SQL joins", "Normalization", "Query optimization"] },
+                    { title: "MongoDB & Mongoose", icon: "🍃", desc: "Model schema-less data with MongoDB and Mongoose for NoSQL applications.", duration: "1 Month", tech: ["MongoDB", "Mongoose", "NoSQL"], project: "Task manager API backed by MongoDB.", skills: ["NoSQL schema design", "Document modeling"] },
+                    { title: "REST APIs & Authentication", icon: "🔐", desc: "Design RESTful architecture and secure endpoints with JWT authentication.", duration: "1 Month", tech: ["REST", "JWT", "Auth"], project: "Authentication-secured API with role access.", skills: ["Authentication", "API design", "Security basics"] },
+                    { title: "Testing, Deployment & Interview Prep", icon: "🎯", desc: "Test endpoints with Postman, deploy a production-ready API, and prepare for interviews.", duration: "1 Month", tech: ["Postman", "Deployment", "Mock Interviews"], project: "Deploy a production-ready backend API.", skills: ["API testing", "Deployment", "Interview readiness"] }
+                ]
+            },
+            fullstack: {
+                title: "Full Stack Developer Roadmap",
+                subtitle: "A 9-month path to becoming a job-ready Full Stack Developer.",
+                months: [
+                    { title: "HTML & CSS", icon: "📄", desc: "Learn semantic HTML5 and CSS3 fundamentals for structured, styled pages.", duration: "1 Month", tech: ["HTML5", "CSS3"], project: "Personal bio page.", skills: ["Semantic markup", "Responsive basics"] },
+                    { title: "JavaScript (ES6+)", icon: "⚡", desc: "Master core JavaScript, DOM manipulation, and modern ES6+ features.", duration: "1 Month", tech: ["JavaScript", "DOM", "ES6+"], project: "Interactive to-do list.", skills: ["DOM manipulation", "Event handling"] },
+                    { title: "Bootstrap, Git & GitHub", icon: "🅱️", desc: "Build responsive UIs quickly and manage code with version control.", duration: "1 Month", tech: ["Bootstrap 5", "Git", "GitHub"], project: "Responsive landing page on GitHub.", skills: ["Grid systems", "Git workflow"] },
+                    { title: "React.js", icon: "⚛️", desc: "Build component-driven frontends with React and hooks.", duration: "1 Month", tech: ["React", "Hooks"], project: "React product catalog.", skills: ["Component architecture", "State management"] },
+                    { title: "Node.js", icon: "🟢", desc: "Learn server-side JavaScript, modules, and async programming.", duration: "1 Month", tech: ["Node.js", "Async/Await"], project: "CLI-based automation script.", skills: ["Async JavaScript", "Server-side JS"] },
+                    { title: "Express.js", icon: "🚂", desc: "Build APIs and middleware pipelines with Express.", duration: "1 Month", tech: ["Express.js", "Middleware"], project: "Blog REST API.", skills: ["Middleware design", "API structuring"] },
+                    { title: "SQL & MongoDB", icon: "🗄️", desc: "Work with both relational (SQL) and NoSQL (MongoDB) databases.", duration: "1 Month", tech: ["SQL", "MongoDB", "Mongoose"], project: "E-commerce data model across SQL & Mongo.", skills: ["Relational design", "NoSQL modeling"] },
+                    { title: "REST APIs, Auth & Deployment", icon: "🔐", desc: "Secure REST APIs with JWT auth and deploy full applications to the cloud.", duration: "1 Month", tech: ["REST", "JWT", "Deployment"], project: "Full-stack app deployed with a secured API.", skills: ["Authentication", "Deployment", "API design"] },
+                    { title: "Capstone Project & Interview Prep", icon: "🎯", desc: "Build a complete full-stack capstone project and prepare for technical interviews.", duration: "1 Month", tech: ["Capstone", "System Design", "Mock Interviews"], project: "End-to-end full-stack application (frontend + backend + database).", skills: ["System architecture", "Full-stack integration", "Interview readiness"] }
+                ]
+            },
+            "python-fullstack": {
+                title: "Python Full Stack Developer Roadmap",
+                subtitle: "A 7-month path to becoming a job-ready Python Full Stack Developer.",
+                months: [
+                    { title: "Python Fundamentals", icon: "🐍", desc: "Learn core Python syntax, data structures, functions, and OOP basics.", duration: "1 Month", tech: ["Python", "OOP", "Data Structures"], project: "Command-line expense tracker.", skills: ["Python fundamentals", "OOP basics"] },
+                    { title: "HTML, CSS & JavaScript Basics", icon: "📄", desc: "Learn the fundamentals of frontend web pages to complement backend work.", duration: "1 Month", tech: ["HTML5", "CSS3", "JavaScript"], project: "Static portfolio page.", skills: ["Semantic markup", "Basic scripting"] },
+                    { title: "Django", icon: "🎸", desc: "Build full-featured web applications using Django's ORM, views, and templates.", duration: "1 Month", tech: ["Django", "Django ORM"], project: "Django-powered blogging platform.", skills: ["MVC architecture", "ORM modeling"] },
+                    { title: "FastAPI", icon: "⚡", desc: "Build fast, modern, typed REST APIs with FastAPI and Pydantic.", duration: "1 Month", tech: ["FastAPI", "Pydantic"], project: "FastAPI-based inventory management API.", skills: ["API design", "Data validation"] },
+                    { title: "PostgreSQL", icon: "🐘", desc: "Design relational schemas and write advanced queries in PostgreSQL.", duration: "1 Month", tech: ["PostgreSQL", "SQL"], project: "Relational schema for a booking system.", skills: ["Relational design", "SQL queries"] },
+                    { title: "React Integration", icon: "⚛️", desc: "Connect a React frontend to Django/FastAPI backends via REST APIs.", duration: "1 Month", tech: ["React", "REST APIs"], project: "Full-stack app: React frontend + Python API backend.", skills: ["Frontend-backend integration", "API consumption"] },
+                    { title: "Deployment, Capstone & Interview Prep", icon: "🎯", desc: "Deploy a full Python-based full stack app and prepare for interviews.", duration: "1 Month", tech: ["Deployment", "Docker basics", "Mock Interviews"], project: "Deployed capstone: Python full-stack application.", skills: ["Deployment", "Full-stack integration", "Interview readiness"] }
+                ]
+            },
+            "java-fullstack": {
+                title: "Java Full Stack Developer Roadmap",
+                subtitle: "An 8-month path to becoming a job-ready Java Full Stack Developer.",
+                months: [
+                    { title: "Core Java", icon: "☕", desc: "Learn Java syntax, OOP principles, and core language fundamentals.", duration: "1 Month", tech: ["Java", "OOP"], project: "Console-based banking system.", skills: ["Java fundamentals", "OOP design"] },
+                    { title: "Advanced Java & Collections", icon: "📦", desc: "Master collections, generics, streams, and exception handling.", duration: "1 Month", tech: ["Collections", "Streams", "Generics"], project: "Data-processing utility using Java Streams.", skills: ["Collections framework", "Functional-style Java"] },
+                    { title: "Spring Boot", icon: "🌱", desc: "Build production-grade backend applications with Spring Boot.", duration: "1 Month", tech: ["Spring Boot", "Dependency Injection"], project: "Spring Boot REST API for a task manager.", skills: ["Spring architecture", "REST controllers"] },
+                    { title: "Hibernate & JPA", icon: "🗃️", desc: "Map Java objects to relational tables using Hibernate and JPA.", duration: "1 Month", tech: ["Hibernate", "JPA"], project: "ORM-backed employee management system.", skills: ["ORM mapping", "Entity relationships"] },
+                    { title: "MySQL", icon: "🐬", desc: "Design and query relational databases with MySQL.", duration: "1 Month", tech: ["MySQL", "SQL"], project: "Relational schema for an inventory system.", skills: ["Relational design", "SQL optimization"] },
+                    { title: "Microservices", icon: "🧩", desc: "Break applications into independently deployable microservices.", duration: "1 Month", tech: ["Microservices", "REST", "API Gateway"], project: "Two communicating microservices with an API gateway.", skills: ["Microservice architecture", "Service communication"] },
+                    { title: "React/Angular Integration", icon: "⚛️", desc: "Connect a modern frontend (React or Angular) to Spring Boot APIs.", duration: "1 Month", tech: ["React/Angular", "REST APIs"], project: "Full-stack app: React/Angular + Spring Boot backend.", skills: ["Frontend-backend integration", "API consumption"] },
+                    { title: "Deployment, Capstone & Interview Prep", icon: "🎯", desc: "Deploy a complete Java full-stack application and prepare for interviews.", duration: "1 Month", tech: ["Deployment", "Docker basics", "Mock Interviews"], project: "Deployed capstone: Java full-stack enterprise app.", skills: ["Deployment", "System design", "Interview readiness"] }
+                ]
+            },
+            uiux: {
+                title: "UI/UX Designer Roadmap",
+                subtitle: "A 4-month path to becoming a job-ready UI/UX Designer.",
+                months: [
+                    { title: "Design Fundamentals & Wireframing", icon: "✏️", desc: "Learn design principles, user research basics, and low-fidelity wireframing.", duration: "1 Month", tech: ["Design Principles", "Wireframing", "User Research"], project: "Low-fidelity wireframes for a mobile app.", skills: ["Design fundamentals", "Wireframing"] },
+                    { title: "Figma", icon: "🎛️", desc: "Master Figma for high-fidelity UI design and collaborative workflows.", duration: "1 Month", tech: ["Figma", "Auto Layout"], project: "High-fidelity mobile app UI in Figma.", skills: ["Figma proficiency", "Visual design"] },
+                    { title: "Design Systems & Implementation", icon: "🧱", desc: "Build reusable design systems and implement them with HTML/CSS and Tailwind.", duration: "1 Month", tech: ["Design Systems", "Tailwind CSS", "HTML/CSS"], project: "Component-based design system with coded components.", skills: ["Design systems", "Design-to-code"] },
+                    { title: "Prototyping, Portfolio & Interview Prep", icon: "🎯", desc: "Create interactive prototypes, build a design portfolio, and prepare for interviews.", duration: "1 Month", tech: ["Prototyping", "Portfolio"], project: "Interactive prototype + polished design portfolio.", skills: ["Prototyping", "Portfolio building", "Interview readiness"] }
+                ]
+            },
+            devops: {
+                title: "DevOps Engineer Roadmap",
+                subtitle: "A 7-month path to becoming a job-ready DevOps Engineer.",
+                months: [
+                    { title: "Linux Fundamentals", icon: "🐧", desc: "Learn the Linux command line, file systems, permissions, and shell scripting.", duration: "1 Month", tech: ["Linux", "Bash", "Shell Scripting"], project: "Automated server setup shell script.", skills: ["Linux administration", "Shell scripting"] },
+                    { title: "Docker", icon: "🐳", desc: "Containerize applications and manage images with Docker.", duration: "1 Month", tech: ["Docker", "Dockerfile"], project: "Dockerized multi-container web application.", skills: ["Containerization", "Docker Compose"] },
+                    { title: "Kubernetes", icon: "☸️", desc: "Orchestrate containers at scale using Kubernetes clusters.", duration: "1 Month", tech: ["Kubernetes", "Pods", "Services"], project: "Kubernetes deployment for a containerized app.", skills: ["Container orchestration", "Cluster management"] },
+                    { title: "Terraform (IaC)", icon: "🏗️", desc: "Provision and manage cloud infrastructure as code with Terraform.", duration: "1 Month", tech: ["Terraform", "IaC"], project: "Terraform scripts to provision cloud infrastructure.", skills: ["Infrastructure as code", "Cloud provisioning"] },
+                    { title: "CI/CD Pipelines", icon: "🔁", desc: "Automate build, test, and deployment pipelines.", duration: "1 Month", tech: ["CI/CD", "GitHub Actions/Jenkins"], project: "Automated CI/CD pipeline for a sample app.", skills: ["Pipeline automation", "Continuous deployment"] },
+                    { title: "Monitoring & Logging", icon: "📊", desc: "Set up monitoring, alerting, and centralized logging for production systems.", duration: "1 Month", tech: ["Monitoring", "Logging", "Alerting"], project: "Monitoring dashboard with alerts for a deployed app.", skills: ["Observability", "Incident response basics"] },
+                    { title: "Cloud Deployment, Capstone & Interview Prep", icon: "🎯", desc: "Deploy a fully automated infrastructure pipeline on the cloud and prepare for interviews.", duration: "1 Month", tech: ["Cloud Deployment", "Mock Interviews"], project: "End-to-end automated deployment pipeline on the cloud.", skills: ["Cloud deployment", "System design", "Interview readiness"] }
+                ]
+            },
+            cloud: {
+                title: "Cloud Engineer Roadmap",
+                subtitle: "A 6-month path to becoming a job-ready Cloud Engineer.",
+                months: [
+                    { title: "Cloud Fundamentals (AWS/Azure)", icon: "☁️", desc: "Learn core cloud concepts and get hands-on with AWS or Azure services.", duration: "1 Month", tech: ["AWS/Azure", "Cloud Basics"], project: "Deploy a static website using cloud storage hosting.", skills: ["Cloud fundamentals", "Core services"] },
+                    { title: "IAM & Security", icon: "🔐", desc: "Manage identity, access control, and security best practices in the cloud.", duration: "1 Month", tech: ["IAM", "Security Policies"], project: "Configure IAM roles and policies for a sample project.", skills: ["Identity management", "Cloud security"] },
+                    { title: "Serverless Computing", icon: "🧮", desc: "Build event-driven applications using serverless functions.", duration: "1 Month", tech: ["Serverless", "Lambda/Functions"], project: "Serverless function handling API requests.", skills: ["Serverless architecture", "Event-driven design"] },
+                    { title: "Cloud Architecture", icon: "🏛️", desc: "Design scalable, fault-tolerant cloud architectures.", duration: "1 Month", tech: ["Cloud Architecture", "Scalability"], project: "Architecture diagram + deployment for a scalable app.", skills: ["Architecture design", "Scalability planning"] },
+                    { title: "VPC Networking", icon: "🌐", desc: "Configure virtual private networks, subnets, and routing in the cloud.", duration: "1 Month", tech: ["VPC", "Subnets", "Networking"], project: "Custom VPC setup with public/private subnets.", skills: ["Cloud networking", "Network security"] },
+                    { title: "Capstone Project & Interview Prep", icon: "🎯", desc: "Build a complete cloud-hosted project and prepare for technical interviews.", duration: "1 Month", tech: ["Capstone", "Mock Interviews"], project: "End-to-end cloud-hosted application with secure architecture.", skills: ["Cloud deployment", "System design", "Interview readiness"] }
+                ]
+            }
+        };
+
+        function showRoadmapDetail(role) {
+            const data = roadmapData[role];
+            if (!data) return;
+
+            document.getElementById('roadmapListView').style.display = 'none';
+
+            const detail = document.getElementById('roadmapDetail');
+            detail.style.display = 'block';
+
+            document.getElementById('roadmapDetailTitle').textContent = data.title;
+            document.getElementById('roadmapDetailSubtitle').textContent = data.subtitle;
+
+            const timeline = document.getElementById('roadmapTimeline');
+            timeline.innerHTML = data.months.map((m, i) => `
+                <div class="timeline-item">
+                    <div class="timeline-dot">M${i + 1}</div>
+                    <div class="course-card">
+                        <div class="card-icon">${m.icon}</div>
+                        <h3>Month ${i + 1}: ${m.title}</h3>
+                        <p>${m.desc}</p>
+                        <div class="card-meta"><span>⏱️ ${m.duration}</span></div>
+                        <div class="timeline-tags">
+                            ${m.tech.map(t => `<span class="timeline-tag">${t}</span>`).join('')}
+                        </div>
+                        <div class="timeline-project"><strong>Mini Project:</strong> ${m.project}</div>
+                        <div class="timeline-project"><strong>Skills Gained:</strong> ${m.skills.join(', ')}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function backToRoadmaps() {
+            document.getElementById('roadmapDetail').style.display = 'none';
+            const listView = document.getElementById('roadmapListView');
+            listView.style.display = 'block';
+            listView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Back to top button visibility (additive, non-breaking)
+        window.addEventListener('scroll', function () {
+            const btn = document.getElementById('backToTop');
+            if (!btn) return;
+            if (window.scrollY > 400) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Scroll-reveal for cards already present in the DOM (additive, non-breaking)
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            function observeReveals() {
+                document.querySelectorAll('.course-card:not(.is-visible)').forEach(card => {
+                    card.classList.add('reveal-on-scroll');
+                    revealObserver.observe(card);
+                });
+            }
+            document.addEventListener('DOMContentLoaded', observeReveals);
+            const _origShowRoadmapDetail = showRoadmapDetail;
+            showRoadmapDetail = function(role) {
+                _origShowRoadmapDetail(role);
+                setTimeout(observeReveals, 50);
+            };
+        }
+    </script>
+</body>
+</html>

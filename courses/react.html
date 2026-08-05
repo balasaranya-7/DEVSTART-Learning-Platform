@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>⚛️ DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">React Modules</div>
+            <ul class="sidebar-menu">
+            <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to React.js</a></li>
+    <li><a href="#whyreact">2. Why React?</a></li>
+    <li><a href="#setup">3. React Setup & Project Structure</a></li>
+    <li><a href="#jsx">4. JSX</a></li>
+    <li><a href="#components">5. Components</a></li>
+    <li><a href="#props">6. Props</a></li>
+    <li><a href="#state">7. State</a></li>
+    <li><a href="#events">8. Event Handling</a></li>
+    <li><a href="#conditional">9. Conditional Rendering</a></li>
+    <li><a href="#lists">10. Lists & Keys</a></li>
+    <li><a href="#forms">11. Forms</a></li>
+    <li><a href="#hooks">12. React Hooks</a></li>
+    <li><a href="#usestate">13. useState Hook</a></li>
+    <li><a href="#useeffect">14. useEffect Hook</a></li>
+    <li><a href="#routing">15. React Router</a></li>
+    <li><a href="#api">16. API Calls</a></li>
+    <li><a href="#context">17. Context API</a></li>
+    <li><a href="#lifecycle">18. Component Lifecycle</a></li>
+    <li><a href="#optimization">19. Performance Optimization</a></li>
+    <li><a href="#folderstructure">20. Folder Structure & Best Practices</a></li>
+    <li><a href="#deployment">21. Deploying a React App</a></li>
+    <li><a href="#interview">22. Interview Questions</a></li>
+    <li><a href="#assignment">23. Assignment</a></li>
+    <li><a href="#project">24. Mini Project</a></li>
+    <li><a href="#quiz">25. Quiz</a></li>
+</ul>                
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>React.js Web Development</h1>
+                <p>Construct dynamic user interfaces using components, hooks, and reactive state.</p>
+            </section>
+          <main class="content-container">
+
+    <!-- 1. Introduction to React.js -->
+    <section id="intro">
+        <h2>1. Introduction to React.js</h2>
+        <p>React.js is an open-source JavaScript library developed by Meta (Facebook) for building user interfaces, particularly single-page applications (SPAs).</p>
+        <ul>
+            <li><strong>Component-Based:</strong> Build encapsulated components that manage their own state, then compose them to make complex UIs.</li>
+            <li><strong>Declarative:</strong> React makes it painless to create interactive UIs by efficiently updating and rendering the right components when your data changes.</li>
+            <li><strong>Library, Not a Framework:</strong> React focuses exclusively on the View layer of an application, giving developers freedom to choose their own routing, state management, and build tools.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Why React? -->
+    <section id="whyreact">
+        <h2>2. Why React?</h2>
+        <p>React remains the industry standard for modern web application development due to several key advantages:</p>
+        <ul>
+            <li><strong>Virtual DOM:</strong> Minimizes expensive direct manipulations of the actual browser DOM by computing differences (diffing) in memory first.</li>
+            <li><strong>Reusability:</strong> UI elements can be written once as components and reused across the entire application.</li>
+            <li><strong>Unidirectional Data Flow:</strong> Data flows down from parent components to child components, making state management predictable and easier to debug.</li>
+            <li><strong>Vast Ecosystem:</strong> Rich collection of community tools, packages, and integration libraries (React Router, Redux, TanStack Query).</li>
+        </ul>
+    </section>
+
+    <!-- 3. React Setup & Project Structure -->
+    <section id="setup">
+        <h2>3. React Setup &amp; Project Structure</h2>
+        <p>The modern standard for creating a new React project is using <strong>Vite</strong> due to its lightning-fast server start and build speed.</p>
+
+        <pre><code># Create a new React project using Vite
+npm create vite@latest my-react-app -- --template react
+
+# Navigate into project directory
+cd my-react-app
+
+# Install dependencies and start dev server
+npm install
+npm run dev</code></pre>
+
+        <h3>Default Directory Layout</h3>
+        <pre><code>my-react-app/
+├── node_modules/         ──> Third-party dependencies
+├── public/               ──> Static assets (favicon, images)
+├── src/                  ──> Application source code
+│   ├── assets/           ──> Component assets (CSS, logos)
+│   ├── App.jsx           ──> Root component
+│   ├── main.jsx          ──> Entry point mounting React to DOM
+│   └── index.css         ──> Global styles
+├── index.html            ──> Single HTML file containing &lt;div id="root"&gt;&lt;/div&gt;
+└── package.json          ──> Project scripts and dependency manifest</code></pre>
+    </section>
+
+    <!-- 4. JSX -->
+    <section id="jsx">
+        <h2>4. JSX (JavaScript XML)</h2>
+        <p>JSX is a syntax extension for JavaScript that allows you to write HTML-like markup directly inside a JavaScript file.</p>
+
+        <pre><code>// JSX expression embedding JavaScript variables
+const userName = "Alex";
+const element = &lt;h1 className="welcome-heading"&gt;Hello, {userName}!&lt;/h1&gt;;</code></pre>
+
+        <h3>Core Rules of JSX</h3>
+        <ul>
+            <li><strong>Single Root Element:</strong> Components must return a single root tag (or wrap sibling tags in a Fragment <code>&lt;&gt; ... &lt;/&gt;</code>).</li>
+            <li><strong>Close All Tags:</strong> Self-closing tags must end with a forward slash (e.g., <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>).</li>
+            <li><strong>camelCase Property Names:</strong> Use <code>className</code> instead of <code>class</code>, and <code>onClick</code> instead of <code>onclick</code>.</li>
+        </ul>
+    </section>
+
+    <!-- 5. Components -->
+    <section id="components">
+        <h2>5. Components</h2>
+        <p>Components are the building blocks of any React application. Modern React uses <strong>Functional Components</strong> exclusively.</p>
+
+        <pre><code>// Functional Component
+function Header() {
+    return (
+        &lt;header className="navbar"&gt;
+            &lt;h1&gt;My Application&lt;/h1&gt;
+        &lt;/header&gt;
+    );
+}
+
+export default Header;</code></pre>
+    </section>
+
+    <!-- 6. Props -->
+    <section id="props">
+        <h2>6. Props</h2>
+        <p>Props (short for properties) are read-only inputs passed from a parent component down to a child component.</p>
+
+        <pre><code>// Parent Component passing props
+function App() {
+    return &lt;UserCard name="Sarah" role="Frontend Engineer" age={26} /&gt;;
+}
+
+// Child Component receiving and destructuring props
+function UserCard({ name, role, age }) {
+    return (
+        &lt;div className="card"&gt;
+            &lt;h3&gt;{name}&lt;/h3&gt;
+            &lt;p&gt;Role: {role}&lt;/p&gt;
+            &lt;p&gt;Age: {age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 7. State -->
+    <section id="state">
+        <h2>7. State</h2>
+        <p>State is component-owned data that changes over time. When a component's state updates, React automatically triggers a re-render to update the UI.</p>
+
+        <pre><code>import { useState } from 'react';
+
+function Counter() {
+    // Declare a state variable named "count", initialized to 0
+    const [count, setCount] = useState(0);
+
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Current Count: {count}&lt;/p&gt;
+            &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increment&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 8. Event Handling -->
+    <section id="events">
+        <h2>8. Event Handling</h2>
+        <p>React events are named using camelCase and accept function references rather than strings.</p>
+
+        <pre><code>function ButtonGroup() {
+    const handleClick = (message) =&gt; {
+        alert(message);
+    };
+
+    const handleSubmit = (e) =&gt; {
+        e.preventDefault(); // Prevents default form refresh
+        console.log("Form submitted!");
+    };
+
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;button type="button" onClick={() =&gt; handleClick("Hello!")}&gt;
+                Click Me
+            &lt;/button&gt;
+            &lt;button type="submit"&gt;Submit&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 9. Conditional Rendering -->
+    <section id="conditional">
+        <h2>9. Conditional Rendering</h2>
+        <p>Display different UI elements based on logical conditions using standard JS operators.</p>
+
+        <pre><code>function UserStatus({ isLoggedIn, unreadMessages }) {
+    return (
+        &lt;div&gt;
+            {/* Ternary Operator */}
+            {isLoggedIn ? &lt;h2&gt;Welcome back!&lt;/h2&gt; : &lt;h2&gt;Please log in.&lt;/h2&gt;}
+
+            {/* Logical AND Operator */}
+            {unreadMessages.length &gt; 0 &amp;&amp; (
+                &lt;p&gt;You have {unreadMessages.length} unread messages.&lt;/p&gt;
+            )}
+        &lt;/div&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 10. Lists & Keys -->
+    <section id="lists">
+        <h2>10. Lists &amp; Keys</h2>
+        <p>Render dynamic lists of components using JavaScript's <code>.map()</code> array method. Every list item requires a unique <code>key</code> prop.</p>
+
+        <pre><code>function FrameworkList() {
+    const items = [
+        { id: 101, name: "React" },
+        { id: 102, name: "Vue" },
+        { id: 103, name: "Angular" }
+    ];
+
+    return (
+        &lt;ul&gt;
+            {items.map((item) =&gt; (
+                &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+        <p><em>Note: Unique keys help React identify which items have changed, been added, or been removed during Virtual DOM diffing.</em></p>
+    </section>
+
+    <!-- 11. Forms -->
+    <section id="forms">
+        <h2>11. Forms</h2>
+        <p>In a <strong>Controlled Component</strong>, form input values are driven by React state.</p>
+
+        <pre><code>import { useState } from 'react';
+
+function SimpleForm() {
+    const [email, setEmail] = useState('');
+
+    return (
+        &lt;form&gt;
+            &lt;label&gt;Email Address:&lt;/label&gt;
+            &lt;input 
+                type="email" 
+                value={email} 
+                onChange={(e) =&gt; setEmail(e.target.value)} 
+            /&gt;
+            &lt;p&gt;Live Input: {email}&lt;/p&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 12. React Hooks -->
+    <section id="hooks">
+        <h2>12. React Hooks</h2>
+        <p>Hooks are special functions that let you "hook into" React state and lifecycle features inside functional components.</p>
+
+        <h3>Rules of Hooks</h3>
+        <ul>
+            <li><strong>Only Call Hooks at the Top Level:</strong> Don't call Hooks inside loops, conditions, or nested functions.</li>
+            <li><strong>Only Call Hooks from React Functions:</strong> Call them from React functional components or custom Hooks.</li>
+        </ul>
+    </section>
+
+    <!-- 13. useState Hook -->
+    <section id="usestate">
+        <h2>13. useState Hook</h2>
+        <p>Used to store state in a functional component across renders.</p>
+
+        <pre><code>import { useState } from 'react';
+
+function ProfileForm() {
+    // Managing object state
+    const [user, setUser] = useState({ name: 'Alex', role: 'Dev' });
+
+    const updateRole = () =&gt; {
+        // Use spread operator (...) to preserve other properties
+        setUser(prevUser =&gt; ({ ...prevUser, role: 'Lead Developer' }));
+    };
+
+    return (
+        &lt;div&gt;
+            &lt;h3&gt;{user.name} - {user.role}&lt;/h3&gt;
+            &lt;button onClick={updateRole}&gt;Promote User&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 14. useEffect Hook -->
+    <section id="useeffect">
+        <h2>14. useEffect Hook</h2>
+        <p>The <code>useEffect</code> hook allows you to perform side effects (fetching data, setting up subscriptions, DOM manipulations) in functional components.</p>
+
+        <pre><code>import { useState, useEffect } from 'react';
+
+function Timer() {
+    const [seconds, setSeconds] = useState(0);
+
+    useEffect(() =&gt; {
+        // Effect setup: start timer
+        const interval = setInterval(() =&gt; {
+            setSeconds(prev =&gt; prev + 1);
+        }, 1000);
+
+        // Effect cleanup: runs when component unmounts
+        return () =&gt; clearInterval(interval);
+    }, []); // Empty dependency array = runs ONCE on mount
+
+    return &lt;p&gt;Timer: {seconds}s&lt;/p&gt;;
+}</code></pre>
+    </section>
+
+    <!-- 15. React Router -->
+    <section id="routing">
+        <h2>15. React Router</h2>
+        <p>React Router manages client-side navigation between views without requiring full browser page reloads.</p>
+
+        <pre><code>// Install using: npm install react-router-dom
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
+function App() {
+    return (
+        &lt;BrowserRouter&gt;
+            &lt;nav&gt;
+                &lt;Link to="/"&gt;Home&lt;/Link&gt; | &lt;Link to="/about"&gt;About&lt;/Link&gt;
+            &lt;/nav&gt;
+
+            &lt;Routes&gt;
+                &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+                &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+            &lt;/Routes&gt;
+        &lt;/BrowserRouter&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 16. API Calls -->
+    <section id="api">
+        <h2>16. API Calls</h2>
+        <p>Fetch asynchronous remote data inside a <code>useEffect</code> hook and manage loading/error states.</p>
+
+        <pre><code>import { useState, useEffect } from 'react';
+
+function UserList() {
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() =&gt; {
+        fetch('https://jsonplaceholder.typicode.com/users')
+            .then(res =&gt; res.json())
+            .then(data =&gt; {
+                setUsers(data);
+                setLoading(false);
+            })
+            .catch(err =&gt; console.error(err));
+    }, []);
+
+    if (loading) return &lt;p&gt;Loading data...&lt;/p&gt;;
+
+    return (
+        &lt;ul&gt;
+            {users.map(u =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 17. Context API -->
+    <section id="context">
+        <h2>17. Context API</h2>
+        <p>Context API passes global data (such as themes or auth state) through the component tree without manually passing props at every level ("prop drilling").</p>
+
+        <pre><code>import { createContext, useContext, useState } from 'react';
+
+// 1. Create Context
+const ThemeContext = createContext();
+
+export function ThemeProvider({ children }) {
+    const [theme, setTheme] = useState('light');
+    
+    return (
+        &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+            {children}
+        &lt;/ThemeContext.Provider&gt;
+    );
+}
+
+// 2. Consume Context inside child component
+function ThemeButton() {
+    const { theme, setTheme } = useContext(ThemeContext);
+    return (
+        &lt;button onClick={() =&gt; setTheme(theme === 'light' ? 'dark' : 'light')}&gt;
+            Current Theme: {theme}
+        &lt;/button&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 18. Component Lifecycle -->
+    <section id="lifecycle">
+        <h2>18. Component Lifecycle</h2>
+        <p>React components pass through three main lifecycle phases:</p>
+
+        <ul>
+            <li><strong>Mounting:</strong> Component is created and inserted into the DOM (handled by <code>useEffect(..., [])</code>).</li>
+            <li><strong>Updating:</strong> Component re-renders due to state or prop changes (handled by <code>useEffect(..., [dependency])</code>).</li>
+            <li><strong>Unmounting:</strong> Component is removed from the DOM (handled by the cleanup function returned inside <code>useEffect</code>).</li>
+        </ul>
+    </section>
+
+    <!-- 19. Performance Optimization -->
+    <section id="optimization">
+        <h2>19. Performance Optimization</h2>
+        <p>Optimize React applications to prevent unnecessary component re-renders.</p>
+
+        <ul>
+            <li><code>React.memo</code>: Higher-Order Component that skips re-rendering a component if its props haven't changed.</li>
+            <li><code>useMemo</code>: Caches the calculated result of an expensive computation across renders.</li>
+            <li><code>useCallback</code>: Caches a function definition between renders to pass down to optimized child components.</li>
+            <li><strong>Code Splitting:</strong> Load component bundles lazily using <code>React.lazy()</code> and <code>&lt;Suspense&gt;</code>.</li>
+        </ul>
+    </section>
+
+    <!-- 20. Folder Structure & Best Practices -->
+    <section id="folderstructure">
+        <h2>20. Folder Structure &amp; Best Practices</h2>
+
+        <pre><code>src/
+├── assets/         ──> Static files (images, icons)
+├── components/     ──> Reusable UI components (Button, Modal, Navbar)
+├── context/        ──> Global React Context providers
+├── hooks/          ──> Custom React hooks (useFetch, useAuth)
+├── pages/          ──> Route views (Home, Dashboard, Settings)
+├── services/       ──> API request handlers (axios instances)
+└── utils/          ──> Helper functions and constants</code></pre>
+    </section>
+
+    <!-- 21. Deploying a React App -->
+    <section id="deployment">
+        <h2>21. Deploying a React App</h2>
+
+        <pre><code># Step 1: Create an optimized production build
+npm run build
+
+# Step 2: Test production preview locally
+npm run preview</code></pre>
+
+        <p>Deploy the generated <code>dist/</code> folder to free static hosting providers such as <strong>Vercel</strong>, <strong>Netlify</strong>, or <strong>GitHub Pages</strong> by connecting your git repository directly.</p>
+    </section>
+
+    <!-- 22. Interview Questions -->
+    <section id="interview">
+        <h2>22. Interview Questions</h2>
+        <ol>
+            <li>
+                <strong>What is the difference between the Real DOM and the Virtual DOM?</strong><br>
+                <em>Answer:</em> The Real DOM updates the browser layout directly, which is slow. The Virtual DOM is a lightweight JS object copy in memory. React compares the Virtual DOM with a snapshot taken prior to updates (diffing) and only updates changed nodes in the real DOM (reconciliation).
+            </li>
+            <br>
+            <li>
+                <strong>What is prop drilling and how do you prevent it?</strong><br>
+                <em>Answer:</em> Prop drilling occurs when props are passed through intermediate components that don't need them just to reach a deeply nested child. It can be avoided using Context API, custom hooks, or state management libraries like Redux.
+            </li>
+        </ol>
+    </section>
+
+    <!-- 23. Assignment -->
+    <section id="assignment">
+        <h2>23. Assignment</h2>
+        <div class="assignment-box">
+            <h3>Task: Build a Dynamic Weather Search Card</h3>
+            <ul>
+                <li>Create an input field where users enter a city name.</li>
+                <li>Fetch live weather data from a free public API (e.g., OpenWeatherMap or Open-Meteo).</li>
+                <li>Display loading indicators while the request is pending.</li>
+                <li>Display temperature, humidity, and weather conditions dynamically using conditional rendering.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 24. Mini Project -->
+    <section id="project">
+        <h2>24. Mini Project: Interactive Task Tracker</h2>
+        <p>A functional Task Tracker app demonstrating state management, array operations, and event handling.</p>
+
+        <pre><code>import { useState } from 'react';
+
+export default function TaskApp() {
+    const [tasks, setTasks] = useState([]);
+    const [input, setInput] = useState('');
+
+    const addTask = (e) =&gt; {
+        e.preventDefault();
+        if (!input.trim()) return;
+        setTasks([...tasks, { id: Date.now(), text: input }]);
+        setInput('');
+    };
+
+    const deleteTask = (id) =&gt; {
+        setTasks(tasks.filter(task =&gt; task.id !== id));
+    };
+
+    return (
+        &lt;div className="task-container"&gt;
+            &lt;h2&gt;Task Tracker&lt;/h2&gt;
+            &lt;form onSubmit={addTask}&gt;
+                &lt;input 
+                    value={input} 
+                    onChange={(e) =&gt; setInput(e.target.value)} 
+                    placeholder="Add new task..." 
+                /&gt;
+                &lt;button type="submit"&gt;Add&lt;/button&gt;
+            &lt;/form&gt;
+
+            &lt;ul&gt;
+                {tasks.map(task =&gt; (
+                    &lt;li key={task.id}&gt;
+                        {task.text}
+                        &lt;button onClick={() =&gt; deleteTask(task.id)}&gt;Delete&lt;/button&gt;
+                    &lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+    </section>
+
+    <!-- 25. Quiz -->
+    <section id="quiz">
+        <h2>25. Quiz: Test Your React Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which Hook should you use to handle side effects in functional components?</strong><br>
+                <em>Answer:</em> <code>useEffect</code>
+            </li>
+            <br>
+            <li>
+                <strong>What happens if you mutate state directly without using its updater function (e.g. <code>count = 5</code>)?</strong><br>
+                <em>Answer:</em> React will not be aware of the state change and will not trigger a component re-render.
+            </li>
+            <br>
+            <li>
+                <strong>What is required when rendering a list of items using <code>.map()</code>?</strong><br>
+                <em>Answer:</em> A unique <code>key</code> prop on the top-level element inside the loop.
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

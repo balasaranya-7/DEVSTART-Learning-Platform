@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>☁️ DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Cloud Modules</div>
+            <ul class="sidebar-menu">
+                <li><a href="#intro">1. Introduction to Deployment & Cloud</a></li>
+<li><a href="#deployment-process">2. Deployment Process</a></li>
+<li><a href="#hosting-types">3. Types of Hosting</a></li>
+<li><a href="#cloud-platforms">4. Cloud Platforms</a></li>
+<li><a href="#domain-dns">5. Domain Name & DNS</a></li>
+<li><a href="#deployment-tools">6. Deployment Tools</a></li>
+<li><a href="#cicd">7. CI/CD Pipeline</a></li>
+<li><a href="#security">8. Security & Best Practices</a></li>
+<li><a href="#quiz">9. Quiz: Test Your Deployment & Cloud Knowledge</a></li>
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Beginner</span>
+                <h1>Deployment & Cloud Hosting</h1>
+                <p>Publish applications to production using modern serverless and cloud hosting providers.</p>
+            </section>
+          <main class="content-container">
+
+    <!-- 1. Introduction to Deployment & Cloud -->
+    <section id="intro">
+        <h2>1. Introduction to Deployment &amp; Cloud</h2>
+        <p><strong>Deployment</strong> is the process of moving software from a developer's local computer to a live server where users can access it over the internet. <strong>Cloud Computing</strong> provides the underlying virtual infrastructure—servers, storage, and databases—delivered on-demand over the internet.</p>
+        
+        <ul>
+            <li><strong>Local vs. Production Environment:</strong> Your local laptop is designed for fast testing and debugging. A production environment is optimized for stability, high availability, uptime, and security.</li>
+            <li><strong>Scalability &amp; Elasticity:</strong> Cloud platforms allow your application to handle traffic spikes by automatically adding compute power (scaling up) or running more instances (scaling out).</li>
+            <li><strong>Pay-As-You-Go:</strong> Instead of buying expensive physical servers upfront, you pay only for the exact bandwidth, storage, and compute time your application consumes.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Deployment Process -->
+    <section id="deployment-process">
+        <h2>2. Deployment Process</h2>
+        <p>A standard deployment workflow follows a linear path to ensure that new code updates don't break existing features for end users.</p>
+
+        <pre><code>[ Local Code ] ──> [ Git Repository ] ──> [ Automated Testing ] ──> [ Staging Server ] ──> [ Live Production ]</code></pre>
+
+        <h3>Core Steps in the Pipeline</h3>
+        <ul>
+            <li><strong>1. Source Control Management:</strong> Developers commit and push code to a central Git repository (e.g., GitHub, GitLab).</li>
+            <li><strong>2. Build &amp; Bundle:</strong> Code is converted into production-ready assets (e.g., compiling TypeScript, minifying JavaScript/CSS, or building a Docker container image).</li>
+            <li><strong>3. Environment Variables Injection:</strong> Secret keys, database credentials, and API tokens are injected into the app runtime using a <code>.env</code> file or platform key vault.</li>
+            <li><strong>4. Database Migration:</strong> Database schemas are safely updated without losing existing production data.</li>
+            <li><strong>5. Health Check:</strong> The server runs automated ping tests to verify the newly deployed application responds with HTTP status <code>200 OK</code> before sending live traffic to it.</li>
+        </ul>
+    </section>
+
+    <!-- 3. Types of Hosting -->
+    <section id="hosting-types">
+        <h2>3. Types of Hosting</h2>
+        <p>Different hosting models offer varying levels of control, performance, cost, and maintenance responsibilities.</p>
+
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th>Hosting Type</th>
+                    <th>How It Works</th>
+                    <th>Pros</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Shared Hosting</strong></td>
+                    <td>Multiple websites share resources on one single physical server.</td>
+                    <td>Extremely cheap, zero server management needed.</td>
+                    <td>Personal blogs, simple static sites, beginners.</td>
+                </tr>
+                <tr>
+                    <td><strong>VPS (Virtual Private Server)</strong></td>
+                    <td>A physical server partitioned into dedicated virtual machines with root access.</td>
+                    <td>Full control, dedicated CPU/RAM, customizable OS.</td>
+                    <td>Medium web apps, custom software setups.</td>
+                </tr>
+                <tr>
+                    <td><strong>PaaS (Platform as a Service)</strong></td>
+                    <td>Cloud provider manages server hardware, OS, and scaling; you just upload code.</td>
+                    <td>Zero infrastructure setup, fast deployments, automated SSL.</td>
+                    <td>Modern web apps, startups, rapid prototyping.</td>
+                </tr>
+                <tr>
+                    <td><strong>Serverless / Edge</strong></td>
+                    <td>Code runs in isolated, temporary functions executed only when triggered by HTTP requests.</td>
+                    <td>Scales to zero (pay only per execution), global speed.</td>
+                    <td>Microservices, REST/GraphQL APIs, Jamstack apps.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 4. Cloud & PaaS Platforms -->
+    <section id="cloud-platforms">
+        <h2>4. Cloud &amp; PaaS Platforms</h2>
+        <p>Depending on your project stack and DevOps experience, you can choose between traditional cloud providers or developer-first PaaS platforms.</p>
+
+        <h3>Modern Developer PaaS &amp; Hosting Services</h3>
+        <ul>
+            <li><strong>Vercel:</strong> Best for Next.js, React, and frontend frameworks. Features automatic serverless function deployment, preview links for pull requests, and a global edge CDN.</li>
+            <li><strong>Netlify:</strong> Ideal for Jamstack websites, static sites, and single-page apps (React/Vue/Angular). Includes built-in form handling, identity authentication, and edge functions.</li>
+            <li><strong>Render:</strong> An excellent modern alternative to Heroku for full-stack apps. Supports Node.js, Python, Docker containers, static sites, background workers, and managed PostgreSQL/Redis databases.</li>
+            <li><strong>PythonAnywhere:</strong> A browser-based Python hosting service tailored specifically for Python frameworks like Django, Flask, and Web2py. Includes in-browser Bash/Python consoles and scheduled cron jobs.</li>
+            <li><strong>Railway &amp; Fly.io:</strong> Container-first deployment platforms. Deploy microservices, multi-language apps, and databases directly from Git repositories or Dockerfiles with instant environment provisioning.</li>
+        </ul>
+
+        <h3>Traditional Cloud Infrastructure (IaaS)</h3>
+        <ul>
+            <li><strong>AWS (Amazon Web Services):</strong> Industry standard offering virtual machines (EC2), object storage (S3), and managed SQL (RDS).</li>
+            <li><strong>Google Cloud Platform (GCP):</strong> Industry leader for containerized applications (GKE), big data, and machine learning workloads.</li>
+            <li><strong>Microsoft Azure:</strong> Preferred choice for enterprises integrated deeply with Microsoft tools, Active Directory, and Windows ecosystems.</li>
+        </ul>
+    </section>
+
+    <!-- 5. Domain Name & DNS -->
+    <section id="domain-dns">
+        <h2>5. Domain Name &amp; DNS</h2>
+        <p>The <strong>Domain Name System (DNS)</strong> acts as the internet's phonebook, translating human-friendly web addresses like <code>mysite.com</code> into server IP addresses like <code>192.0.2.1</code>.</p>
+
+        <h3>Common DNS Record Types</h3>
+        <ul>
+            <li><strong>A Record (Address):</strong> Connects a domain directly to an IPv4 address (e.g., <code>example.com</code> &rarr; <code>192.0.2.1</code>).</li>
+            <li><strong>AAAA Record:</strong> Connects a domain to an IPv6 address.</li>
+            <li><strong>CNAME Record (Canonical Name):</strong> Aliases one domain name to another (e.g., <code>www.example.com</code> &rarr; <code>example.com</code> or <code>my-app.onrender.com</code>).</li>
+            <li><strong>MX Record (Mail Exchange):</strong> Routes incoming domain emails to mail servers (e.g., Google Workspace or ProtonMail).</li>
+            <li><strong>TXT Record:</strong> Stores text-based verification data for SSL certificates, domain ownership, and email security protocols (SPF/DKIM).</li>
+        </ul>
+    </section>
+
+    <!-- 6. Deployment Tools & Configurations -->
+    <section id="deployment-tools">
+        <h2>6. Deployment Tools &amp; Configurations</h2>
+        <p>Below are real-world configuration files used across self-managed servers and modern PaaS services.</p>
+
+        <h3>1. Docker Containerization (<code>Dockerfile</code>)</h3>
+        <p>Bundles application code, runtime, and dependencies into a single portable container.</p>
+        <pre><code>FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]</code></pre>
+
+        <h3>2. Vercel Configuration (<code>vercel.json</code>)</h3>
+        <pre><code>{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "routes": [
+    { "handle": "filesystem" },
+    { "source": "/(.*)", "dest": "/index.html" }
+  ]
+}</code></pre>
+
+        <h3>3. Netlify Configuration (<code>netlify.toml</code>)</h3>
+        <pre><code>[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200</code></pre>
+
+        <h3>4. Render Infrastructure Setup (<code>render.yaml</code>)</h3>
+        <pre><code>services:
+  - type: web
+    name: express-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: production-db
+    databaseName: app_db
+    user: admin</code></pre>
+
+        <h3>5. PythonAnywhere WSGI Script (<code>wsgi.py</code>)</h3>
+        <pre><code>import sys
+import os
+
+path = '/home/yourusername/my_flask_app'
+if path not in sys.path:
+    sys.path.append(path)
+
+from main import app as application  # Imports your Flask app instance</code></pre>
+
+        <h3>6. Nginx Reverse Proxy (<code>/etc/nginx/sites-available/default</code>)</h3>
+        <p>Routes incoming HTTP traffic on port 80 to an internal Node process running on port 3000.</p>
+        <pre><code>server {
+    listen 80;
+    server_name example.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}</code></pre>
+    </section>
+
+    <!-- 7. CI/CD Pipeline -->
+    <section id="cicd">
+        <h2>7. CI/CD Pipeline</h2>
+        <p><strong>Continuous Integration (CI)</strong> automatically builds and tests every code push. <strong>Continuous Deployment (CD)</strong> automatically deploys tested code directly to live production servers.</p>
+
+        <h3>GitHub Actions Workflow Example (<code>.github/workflows/deploy.yml</code>)</h3>
+        <pre><code>name: Build and Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Test Suite
+        run: npm test
+
+      - name: Deploy Step
+        run: echo "Tests passed! Triggering deployment to cloud platform..."</code></pre>
+    </section>
+
+    <!-- 8. Security & Best Practices -->
+    <section id="security">
+        <h2>8. Security &amp; Best Practices</h2>
+        <p>Safeguarding production deployments requires implementing multi-layered security controls.</p>
+
+        <ul>
+            <li><strong>HTTPS Encryption:</strong> Always secure websites with SSL/TLS certificates using free services like Let's Encrypt (Certbot).</li>
+            <li><strong>Secrets Management:</strong> Never commit passwords, private SSH keys, or <code>.env</code> files to public Git repositories. Use environment secret settings built into Vercel, Render, or AWS Secrets Manager.</li>
+            <li><strong>Server Hardening:</strong> On self-managed VPS servers, disable SSH password logins in favor of SSH Key Pairs, and configure firewalls (like UFW) to open only essential ports (<code>80</code>, <code>443</code>, and custom <code>SSH</code>).</li>
+            <li><strong>Zero-Downtime Deployments:</strong> Use deployment strategies like <em>Blue/Green Deployments</em> or <em>Rolling Updates</em> so your application updates seamlessly without interrupting current users.</li>
+        </ul>
+    </section>
+
+    <!-- 9. Quiz -->
+    <section id="quiz">
+        <h2>9. Quiz: Test Your Deployment &amp; Cloud Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which platform is specifically optimized for single-command Python web app deployments (Django/Flask) with built-in WSGI configuration support?</strong><br>
+                <em>Answer:</em> <code>PythonAnywhere</code>
+            </li>
+            <br>
+            <li>
+                <strong>When mapping a modern frontend SPA hosted on Vercel or Render to your custom domain, which DNS record type is typically used?</strong><br>
+                <em>Answer:</em> <code>CNAME</code> (Canonical Name) record.
+            </li>
+            <br>
+            <li>
+                <strong>What is the purpose of redirecting all routes (`/*`) to `index.html` in configuration files like `netlify.toml` or `vercel.json`?</strong><br>
+                <em>Answer:</em> It enables Single Page Application (SPA) client-side routing, ensuring that refreshing or navigating directly to a deep URL path (e.g., `/dashboard`) serves the app instead of triggering a 404 server error.
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

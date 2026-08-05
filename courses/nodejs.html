@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Course - DEVSTART</title>
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🟢 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">Node Modules</div>
+            <ul class="sidebar-menu">
+               <ul class="sidebar-menu">
+    <li><a href="#intro" class="active">1. Introduction to Node.js</a></li>
+    <li><a href="#installation">2. Installation & Environment Setup</a></li>
+    <li><a href="#npm">3. npm (Node Package Manager)</a></li>
+    <li><a href="#modules">4. Modules in Node.js</a></li>
+    <li><a href="#filesystem">5. File System (fs Module)</a></li>
+    <li><a href="#path">6. Path Module</a></li>
+    <li><a href="#http">7. HTTP Module</a></li>
+    <li><a href="#events">8. Event Module</a></li>
+    <li><a href="#os">9. OS Module</a></li>
+    <li><a href="#process">10. Process & Environment Variables</a></li>
+    <li><a href="#packages">11. Working with Packages</a></li>
+    <li><a href="#async">12. Asynchronous Programming</a></li>
+    <li><a href="#bestpractices">13. Best Practices</a></li>
+    <li><a href="#project">14. Mini Project</a></li>
+    <li><a href="#interview">15. Interview Questions</a></li>
+    <li><a href="#quiz">16. Quiz</a></li>
+</ul>                
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Intermediate</span>
+                <h1>Node.js Server Runtime</h1>
+                <p>Execute JavaScript server-side with asynchronous non-blocking event loops.</p>
+            </section>
+           <main class="content-container">
+
+    <!-- 1. Introduction to Node.js -->
+    <section id="intro">
+        <h2>1. Introduction to Node.js</h2>
+        <p>Node.js is an open-source, cross-platform JavaScript runtime environment built on Google Chrome's V8 JavaScript engine.</p>
+        <ul>
+            <li><strong>Non-Blocking I/O:</strong> Node.js operates on an asynchronous, event-driven architecture, handling thousands of concurrent connections efficiently.</li>
+            <li><strong>Single-Threaded Event Loop:</strong> Executes JavaScript code on a single thread while delegating heavy I/O tasks to background worker threads.</li>
+            <li><strong>Full-Stack JavaScript:</strong> Allows developers to write both client-side and server-side code using a single programming language.</li>
+            <li><strong>Ideal Use Cases:</strong> Real-time applications (chat apps, streaming services), REST APIs, microservices, and command-line tools.</li>
+        </ul>
+    </section>
+
+    <!-- 2. Installation & Environment Setup -->
+    <section id="installation">
+        <h2>2. Installation &amp; Environment Setup</h2>
+        <p>Download Node.js from the official website (nodejs.org) or install it via Node Version Manager (NVM) to manage multiple runtime versions easily.</p>
+
+        <pre><code># Install NVM on macOS/Linux
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# Install and use the latest Long-Term Support (LTS) release
+nvm install --lts
+nvm use --lts
+
+# Verify Node.js and npm versions
+node -v
+npm -v</code></pre>
+    </section>
+
+    <!-- 3. npm (Node Package Manager) -->
+    <section id="npm">
+        <h2>3. npm (Node Package Manager)</h2>
+        <p>npm is the default package manager for Node.js, providing access to hundreds of thousands of open-source libraries.</p>
+
+        <pre><code># Initialize a new Node.js project (creates package.json)
+npm init -y
+
+# Install production dependencies
+npm install express dotenv
+
+# Install development dependencies
+npm install --save-dev nodemon
+
+# Execute scripts defined in package.json
+npm run start
+npm test</code></pre>
+    </section>
+
+    <!-- 4. Modules in Node.js -->
+    <section id="modules">
+        <h2>4. Modules in Node.js</h2>
+        <p>Modules encapsulate code into reusable units. Node.js supports both legacy <strong>CommonJS</strong> and modern <strong>ES Modules (ESM)</strong>.</p>
+
+        <h3>CommonJS (Default)</h3>
+        <pre><code>// mathUtils.js
+function add(a, b) {
+    return a + b;
+}
+module.exports = { add };
+
+// app.js
+const { add } = require('./mathUtils');
+console.log(add(5, 3)); // Output: 8</code></pre>
+
+        <h3>ES Modules (Requires "type": "module" in package.json)</h3>
+        <pre><code>// mathUtils.mjs
+export function multiply(a, b) {
+    return a * b;
+}
+
+// app.mjs
+import { multiply } from './mathUtils.mjs';
+console.log(multiply(4, 2)); // Output: 8</code></pre>
+    </section>
+
+    <!-- 5. File System (fs Module) -->
+    <section id="filesystem">
+        <h2>5. File System (fs Module)</h2>
+        <p>The <code>fs</code> built-in module allows you to read, write, update, and delete files asynchronously or synchronously.</p>
+
+        <pre><code>// Using promise-based fs API
+const fs = require('fs/promises');
+
+async function handleFiles() {
+    try {
+        // Write content to a file
+        await fs.writeFile('output.txt', 'Hello, Node.js File System!');
+
+        // Read file contents
+        const data = await fs.readFile('output.txt', 'utf-8');
+        console.log('File Content:', data);
+    } catch (err) {
+        console.error('File Error:', err);
+    }
+}
+
+handleFiles();</code></pre>
+    </section>
+
+    <!-- 6. Path Module -->
+    <section id="path">
+        <h2>6. Path Module</h2>
+        <p>The <code>path</code> module provides utilities for working with file and directory paths across different operating systems.</p>
+
+        <pre><code>const path = require('path');
+
+// Join path segments safely
+const filePath = path.join(__dirname, 'uploads', 'images', 'photo.jpg');
+
+// Extract details from a path
+console.log(path.basename(filePath)); // "photo.jpg"
+console.log(path.extname(filePath));  // ".jpg"
+console.log(path.dirname(filePath));  // ".../uploads/images"
+console.log(path.parse(filePath));    // Returns path breakdown object</code></pre>
+    </section>
+
+    <!-- 7. HTTP Module -->
+    <section id="http">
+        <h2>7. HTTP Module</h2>
+        <p>Node.js includes a built-in <code>http</code> module allowing you to create web servers without external frameworks.</p>
+
+        <pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+
+    if (req.url === '/' &amp;&amp; req.method === 'GET') {
+        res.writeHead(200);
+        res.end(JSON.stringify({ status: 'ok', message: 'Welcome to Node.js API' }));
+    } else {
+        res.writeHead(404);
+        res.end(JSON.stringify({ error: 'Route Not Found' }));
+    }
+});
+
+server.listen(3000, () => {
+    console.log('Server running at http://localhost:3000/');
+});</code></pre>
+    </section>
+
+    <!-- 8. Event Module -->
+    <section id="events">
+        <h2>8. Event Module</h2>
+        <p>Node.js core is built around an event-driven architecture using the <code>EventEmitter</code> class.</p>
+
+        <pre><code>const EventEmitter = require('events');
+
+class Logger extends EventEmitter {}
+const logger = new Logger();
+
+// Register an event listener
+logger.on('userLoggedIn', (user) => {
+    console.log(`User logged in: ${user.name} (ID: ${user.id})`);
+});
+
+// Emit (trigger) the event
+logger.emit('userLoggedIn', { id: 101, name: 'Alex' });</code></pre>
+    </section>
+
+    <!-- 9. OS Module -->
+    <section id="os">
+        <h2>9. OS Module</h2>
+        <p>The <code>os</code> module provides operating system-related utility methods and properties.</p>
+
+        <pre><code>const os = require('os');
+
+console.log('Platform:', os.platform());
+console.log('Architecture:', os.arch());
+console.log('CPU Cores:', os.cpus().length);
+console.log('Free Memory:', (os.freemem() / (1024 ** 3)).toFixed(2), 'GB');
+console.log('Total Memory:', (os.totalmem() / (1024 ** 3)).toFixed(2), 'GB');</code></pre>
+    </section>
+
+    <!-- 10. Process & Environment Variables -->
+    <section id="process">
+        <h2>10. Process &amp; Environment Variables</h2>
+        <p>The global <code>process</code> object provides information about, and control over, the current Node.js execution process.</p>
+
+        <pre><code>// Read command-line arguments
+const args = process.argv.slice(2);
+console.log('Command Line Arguments:', args);
+
+// Access environment variables
+const port = process.env.PORT || 5000;
+const environment = process.env.NODE_ENV || 'development';
+
+console.log(`Running on PORT ${port} in ${environment} mode`);
+
+// Exit the process (0 = success, 1 = failure)
+// process.exit(0);</code></pre>
+    </section>
+
+    <!-- 11. Working with Packages -->
+    <section id="packages">
+        <h2>11. Working with Packages</h2>
+        <p>Managing dependencies correctly is crucial for maintaining secure and reproducible software builds.</p>
+
+        <ul>
+            <li><code>package.json</code>: Manifest file defining project metadata, scripts, and dependency ranges.</li>
+            <li><code>package-lock.json</code>: Records exact dependency versions installed to ensure consistent environments across machines.</li>
+            <li><strong>Semantic Versioning (SemVer):</strong> <code>MAJOR.MINOR.PATCH</code> (e.g. <code>^1.2.3</code> allows minor/patch updates; <code>~1.2.3</code> allows patch updates only).</li>
+        </ul>
+    </section>
+
+    <!-- 12. Asynchronous Programming -->
+    <section id="async">
+        <h2>12. Asynchronous Programming</h2>
+        <p>Node.js relies on asynchronous patterns to prevent blocking the single-threaded Event Loop during slow operations (I/O, database, API requests).</p>
+
+        <pre><code>// Async/Await with Promises
+function fetchData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => resolve("Data fetched successfully"), 1000);
+    });
+}
+
+async function run() {
+    console.log("Fetching...");
+    const result = await fetchData();
+    console.log(result);
+}
+
+run();</code></pre>
+    </section>
+
+    <!-- 13. Best Practices -->
+    <section id="bestpractices">
+        <h2>13. Best Practices</h2>
+        <ul>
+            <li><strong>Never Block the Event Loop:</strong> Avoid CPU-heavy synchronous methods (e.g., <code>fs.readFileSync</code>) inside hot HTTP execution paths.</li>
+            <li><strong>Handle Uncaught Exceptions:</strong> Always attach <code>try/catch</code> to async workflows and listen for <code>process.on('unhandledRejection')</code>.</li>
+            <li><strong>Use Environment Files:</strong> Keep secrets and credentials in a <code>.env</code> file (never commit them to Git).</li>
+            <li><strong>Use a Process Manager:</strong> Use tools like <code>PM2</code> in production to keep Node.js apps alive after failures or server reboots.</li>
+        </ul>
+    </section>
+
+    <!-- 14. Mini Project -->
+    <section id="project">
+        <h2>14. Mini Project: CLI Note Manager</h2>
+        <p>A functional Node.js Command Line Application to append and list notes using <code>fs/promises</code>.</p>
+
+        <pre><code>const fs = require('fs/promises');
+const path = require('path');
+
+const FILE_PATH = path.join(__dirname, 'notes.json');
+
+async function getNotes() {
+    try {
+        const data = await fs.readFile(FILE_PATH, 'utf-8');
+        return JSON.parse(data);
+    } catch {
+        return [];
+    }
+}
+
+async function addNote(noteText) {
+    const notes = await getNotes();
+    notes.push({ id: Date.now(), text: noteText });
+    await fs.writeFile(FILE_PATH, JSON.stringify(notes, null, 2));
+    console.log(`Note added: "${noteText}"`);
+}
+
+async function listNotes() {
+    const notes = await getNotes();
+    console.log('\n--- YOUR NOTES ---');
+    notes.forEach((n, i) => console.log(`${i + 1}. ${n.text}`));
+}
+
+// Execution via CLI arguments
+const action = process.argv[2];
+const input = process.argv[3];
+
+if (action === 'add' &amp;&amp; input) {
+    addNote(input);
+} else if (action === 'list') {
+    listNotes();
+} else {
+    console.log('Usage:\n node app.js add "My new note"\n node app.js list');
+}</code></pre>
+    </section>
+
+    <!-- 15. Interview Questions -->
+    <section id="interview">
+        <h2>15. Interview Questions</h2>
+        <ol>
+            <li>
+                <strong>How does the Node.js Event Loop work?</strong><br>
+                <em>Answer:</em> The Event Loop continuously monitors the Call Stack and Task Queues. When the Call Stack is empty, it picks up callbacks from queues (Timer, I/O, Check/Immediate, Close) and executes them on the main thread, keeping non-blocking I/O fast.
+            </li>
+            <br>
+            <li>
+                <strong>What is the difference between <code>process.nextTick()</code> and <code>setImmediate()</code>?</strong><br>
+                <em>Answer:</em> <code>process.nextTick()</code> fires immediately after the current operation finishes (before the Event Loop continues to the next phase). <code>setImmediate()</code> executes callbacks during the Check phase of the Event Loop cycle.
+            </li>
+            <br>
+            <li>
+                <strong>What is stream in Node.js and why is it useful?</strong><br>
+                <em>Answer:</em> Streams read or write data sequentially in chunks rather than loading entire files into memory all at once. They significantly reduce RAM consumption when handling large files or payloads.
+            </li>
+        </ol>
+    </section>
+
+    <!-- 16. Quiz -->
+    <section id="quiz">
+        <h2>16. Quiz: Test Your Node.js Knowledge</h2>
+        <ol>
+            <li>
+                <strong>Which core module is used to parse and combine path strings safely across operating systems?</strong><br>
+                <em>Answer:</em> <code>path</code> module
+            </li>
+            <br>
+            <li>
+                <strong>In CommonJS, what object is exported from a file by default?</strong><br>
+                <em>Answer:</em> <code>module.exports</code>
+            </li>
+            <br>
+            <li>
+                <strong>What environment variable is universally used to set the application mode (e.g., development, production)?</strong><br>
+                <em>Answer:</em> <code>NODE_ENV</code>
+            </li>
+        </ol>
+    </section>
+
+</main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>

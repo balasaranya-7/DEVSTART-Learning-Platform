@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS3 Course - DEVSTART</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/course.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="../index.html" class="brand-link"><span>🎨 DEVSTART</span></a>
+        <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
+    </header>
+    <div class="course-container">
+        <aside class="course-sidebar">
+            <div class="sidebar-title">CSS Modules</div>
+            <ul class="sidebar-menu">
+                <li><a href="#intro" class="active">1. Introduction to CSS</a></li>
+                 <li><a href="#colors">2. Colors</a></li>
+                     <li><a href="#types">3. Types of CSS</a></li>
+                     <li><a href="#syntax">4. CSS Syntax</a></li>
+                      <li><a href="#selectors">5. CSS Selectors</a></li>
+                   <li><a href="#boxmodel">6. Box Model</a></li>
+                  <li><a href="#display">7. Display</a></li>
+              <li><a href="#position">8. Position</a></li>
+           <li><a href="#flexbox">9. Flexbox</a></li>
+          <li><a href="#grid">10. CSS Grid</a></li>
+               <li><a href="#transform">11. Transform</a></li>
+    <li><a href="#transition">12. Transition</a></li>
+    <li><a href="#animation">13. Animation</a></li>
+    <li><a href="#responsive">14. Responsive Design</a></li>
+    <li><a href="#project">15. Mini Project</a></li>
+    <li><a href="#quiz">16. Quiz</a></li>
+
+            </ul>
+        </aside>
+        <main class="course-content">
+            <section class="course-hero">
+                <span class="course-tag">Beginner</span>
+                <h1>CSS3 & Responsive Styling</h1>
+                <p>Design modern visual layouts with Flexbox, Grid, custom properties, and animations.</p>
+            </section>
+           <section id="intro">
+
+<h2>1. Introduction to CSS</h2>
+
+<p>
+CSS stands for <b>Cascading Style Sheets</b>. It is a stylesheet language used
+to control the appearance of HTML documents. While HTML creates the structure
+of a webpage, CSS is responsible for its design and presentation.
+</p>
+
+<p>
+Imagine building a house. HTML acts like the bricks, walls, doors, and windows,
+while CSS works like the paint, furniture, lighting, curtains, and decoration.
+Without CSS, every webpage would look plain and unattractive.
+</p>
+
+<h3>What Can CSS Do?</h3>
+
+<ul>
+<li>🎨 Change text colors and background colors.</li>
+<li>🖋️ Apply different fonts and font sizes.</li>
+<li>📏 Add spacing using margin and padding.</li>
+<li>📦 Create beautiful layouts.</li>
+<li>📱 Make websites responsive for mobile, tablet and desktop.</li>
+<li>✨ Add animations and transitions.</li>
+<li>🌙 Build modern professional user interfaces.</li>
+</ul>
+
+<h3>Why Should You Learn CSS?</h3>
+
+<p>
+CSS is one of the three core technologies of web development.
+Every frontend developer must know HTML, CSS, and JavaScript.
+Learning CSS allows you to transform simple HTML pages into attractive,
+responsive, and user-friendly websites.
+</p>
+
+<h3>Real World Example</h3>
+
+<p>
+Popular websites like YouTube, Instagram, Netflix, Amazon, and Facebook use
+CSS extensively for styling buttons, cards, menus, animations, dark mode,
+responsive layouts, and much more.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>h1{
+    color:blue;
+    font-size:40px;
+    text-align:center;
+}
+</code></pre>
+
+<p>
+The above CSS changes the heading color to blue, increases the font size,
+and aligns the text to the center.
+</p>
+
+<h3>Advantages of CSS</h3>
+
+<ul>
+<li>Separates design from content.</li>
+<li>Reduces duplicate code.</li>
+<li>Makes websites easier to maintain.</li>
+<li>Improves website loading speed.</li>
+<li>Provides responsive design.</li>
+<li>Supports animations and modern effects.</li>
+</ul>
+
+<h3>Summary</h3>
+
+<p>
+CSS is an essential language for web developers. It gives life to HTML pages by
+adding colors, layouts, spacing, responsiveness, and visual effects. Mastering
+CSS is the first step toward creating professional-looking websites.
+</p>
+
+</section>
+<section id="colors">
+
+<h2>2.Colors in CSS</h2>
+
+<p>
+The <b>color</b> property is used to change the text color of an HTML element.
+Colors make a website more attractive and improve readability. CSS supports
+multiple ways to define colors, such as color names, HEX values, RGB, and HSL.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>h1{
+    color: red;
+}
+
+p{
+    color:#3498db;
+}
+</code></pre>
+
+<h3>Common Color Formats</h3>
+
+<ul>
+    <li>Color Name - red, blue, green</li>
+    <li>HEX - #ff0000</li>
+    <li>RGB - rgb(255,0,0)</li>
+    <li>RGBA - rgba(255,0,0,0.5)</li>
+    <li>HSL - hsl(0,100%,50%)</li>
+</ul>
+
+<p><b>Note:</b> Use colors that provide good contrast so users can easily read the content.</p>
+
+</section>
+
+<section id="types">
+
+    <h2>3. Types of CSS</h2>
+
+    <p>
+        CSS can be added to an HTML document in three different ways:
+        <b>Inline CSS</b>, <b>Internal CSS</b>, and <b>External CSS</b>.
+        Each method has its own purpose and is used depending on the size and
+        requirements of the project.
+    </p>
+
+    <p>
+        Understanding these three types is important because every web developer
+        uses them while building websites. For small changes, Inline CSS can be
+        used, while for professional websites, External CSS is the most preferred
+        method.
+    </p>
+
+    <h3>1. Inline CSS</h3>
+
+    <p>
+        Inline CSS is written directly inside an HTML element using the
+        <code>style</code> attribute. It affects only that particular element.
+    </p>
+
+<pre><code>&lt;h1 style="color:blue;"&gt;Welcome&lt;/h1&gt;
+</code></pre>
+
+    <h3>2. Internal CSS</h3>
+
+    <p>
+        Internal CSS is written inside the <code>&lt;style&gt;</code> tag in the
+        <code>&lt;head&gt;</code> section of an HTML document. It styles only the
+        current webpage.
+    </p>
+
+<pre><code>&lt;style&gt;
+h1{
+    color:red;
+}
+&lt;/style&gt;
+</code></pre>
+
+    <h3>3. External CSS</h3>
+
+    <p>
+        External CSS is written in a separate <code>.css</code> file and linked
+        to the HTML document using the <code>&lt;link&gt;</code> tag. This is the
+        most commonly used method in real-world projects because one CSS file can
+        style multiple webpages.
+    </p>
+
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+</code></pre>
+
+    <h3>Which One Should You Use?</h3>
+
+    <ul>
+        <li><b>Inline CSS</b> – Best for testing or styling a single element.</li>
+        <li><b>Internal CSS</b> – Suitable for single-page websites.</li>
+        <li><b>External CSS</b> – Recommended for professional and large websites.</li>
+    </ul>
+
+</section>
+<section id="syntax">
+
+    <h2>4. CSS Syntax</h2>
+
+    <p>
+        CSS Syntax defines how CSS rules are written. Every CSS rule consists of
+        a <b>Selector</b> and a <b>Declaration Block</b>. The selector chooses the
+        HTML element to be styled, while the declaration block contains one or
+        more properties and their corresponding values.
+    </p>
+
+    <p>
+        A declaration is written as <b>property : value;</b>. Multiple declarations
+        are enclosed within curly braces <code>{ }</code>. Each declaration must end
+        with a semicolon (<code>;</code>) to ensure the browser reads the code correctly.
+    </p>
+
+    <h3>Basic Syntax</h3>
+
+<pre><code>selector{
+    property: value;
+}
+</code></pre>
+
+    <h3>Example</h3>
+
+<pre><code>h1{
+    color: blue;
+    font-size: 36px;
+    text-align: center;
+}
+</code></pre>
+
+    <p>
+        In the above example, <b>h1</b> is the selector. The properties are
+        <code>color</code>, <code>font-size</code>, and <code>text-align</code>,
+        while <code>blue</code>, <code>36px</code>, and <code>center</code> are
+        their respective values.
+    </p>
+
+    <h3>Key Points</h3>
+
+    <ul>
+        <li>A selector specifies which HTML element to style.</li>
+        <li>Properties define what style should be applied.</li>
+        <li>Values specify how the property should look.</li>
+        <li>Always end each declaration with a semicolon.</li>
+        <li>Write clean and properly indented CSS for better readability.</li>
+    </ul>
+
+</section>
+<section id="selectors">
+
+    <h2>5. CSS Selectors</h2>
+
+    <p>
+        CSS Selectors are used to select HTML elements and apply styles to them.
+        Without selectors, CSS cannot identify which element should receive the
+        specified styles. Every CSS rule begins with a selector, making it one of
+        the most important concepts in CSS.
+    </p>
+
+    <p>
+        CSS provides different types of selectors for different situations. Some
+        selectors target elements by their tag name, while others target elements
+        using their class, id, or attributes. Choosing the correct selector helps
+        keep your code clean, reusable, and easy to maintain.
+    </p>
+
+    <h3>Common Types of Selectors</h3>
+
+    <ul>
+        <li><b>Element Selector</b> - Selects all HTML elements of the same type.</li>
+        <li><b>Class Selector (.classname)</b> - Selects elements with a specific class.</li>
+        <li><b>ID Selector (#id)</b> - Selects one unique element.</li>
+        <li><b>Universal Selector (*)</b> - Selects all elements on the page.</li>
+        <li><b>Grouping Selector (,)</b> - Styles multiple elements together.</li>
+    </ul>
+
+    <h3>Example</h3>
+
+<pre><code>h1{
+    color: blue;
+}
+
+.title{
+    color: green;
+}
+
+#header{
+    background-color: black;
+    color: white;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+</code></pre>
+
+    <p>
+        In the above example, <b>h1</b> styles all heading elements,
+        <b>.title</b> styles elements with the class name "title",
+        <b>#header</b> styles the element with the id "header", and
+        <b>*</b> applies styles to every element on the webpage.
+    </p>
+
+    <h3>Key Points</h3>
+
+    <ul>
+        <li>Selectors identify which HTML elements should be styled.</li>
+        <li>Class selectors can be used on multiple elements.</li>
+        <li>ID selectors should be unique within a webpage.</li>
+        <li>Use meaningful class names to improve code readability.</li>
+        <li>Selectors are the foundation of writing effective CSS.</li>
+    </ul>
+
+</section>
+<section id="boxmodel">
+
+    <h2>6. CSS Box Model</h2>
+
+    <p>
+        The CSS Box Model is one of the most important concepts in web design.
+        Every HTML element is treated as a rectangular box by the browser. The
+        size and spacing of every element are calculated using the Box Model.
+        Understanding this concept helps you create properly aligned and
+        responsive web pages.
+    </p>
+
+    <p>
+        A box consists of four main parts: <b>Content</b>, <b>Padding</b>,
+        <b>Border</b>, and <b>Margin</b>. These layers work together to determine
+        how much space an element occupies on the webpage.
+    </p>
+
+    <h3>Structure of the Box Model</h3>
+
+<pre><code>
++---------------------------+
+|         Margin            |
+|  +---------------------+  |
+|  |      Border         |  |
+|  | +-----------------+ |  |
+|  | |    Padding      | |  |
+|  | | +-------------+ | |  |
+|  | | |   Content   | | |  |
+|  | | +-------------+ | |  |
+|  | +-----------------+ |  |
+|  +---------------------+  |
++---------------------------+
+</code></pre>
+
+    <h3>1. Content</h3>
+
+    <p>
+        Content is the actual text, image, button, or any information displayed
+        inside an HTML element. By default, the width and height properties apply
+        only to the content area.
+    </p>
+
+    <h3>2. Padding</h3>
+
+    <p>
+        Padding is the space between the content and the border. It creates
+        internal spacing inside an element, making the content look neat and
+        easier to read.
+    </p>
+
+<pre><code>.box{
+    padding:20px;
+}
+</code></pre>
+
+    <h3>3. Border</h3>
+
+    <p>
+        The border surrounds the padding and content. It is used to create an
+        outline around an element. Borders can have different colors, widths,
+        and styles such as solid, dashed, dotted, or double.
+    </p>
+
+<pre><code>.box{
+    border:2px solid black;
+}
+</code></pre>
+
+    <h3>4. Margin</h3>
+
+    <p>
+        Margin is the space outside the border. It creates distance between one
+        element and another, helping improve the overall layout of a webpage.
+    </p>
+
+<pre><code>.box{
+    margin:20px;
+}
+</code></pre>
+
+    <h3>Complete Example</h3>
+
+<pre><code>.card{
+    width:300px;
+    padding:20px;
+    border:2px solid #333;
+    margin:30px;
+    background:#f5f5f5;
+}
+</code></pre>
+
+    <p>
+        In this example, the content has a width of 300px. Padding adds space
+        inside the card, the border creates an outline, and the margin separates
+        the card from other elements on the page.
+    </p>
+
+    <h3>box-sizing Property</h3>
+
+    <p>
+        By default, the width of an element does not include padding and border.
+        Using <code>box-sizing: border-box;</code> makes the browser include
+        padding and border within the specified width and height. This simplifies
+        layout calculations and is considered a best practice.
+    </p>
+
+<pre><code>*{
+    box-sizing:border-box;
+}
+</code></pre>
+
+    <h3>Key Points</h3>
+
+    <ul>
+        <li>Every HTML element follows the Box Model.</li>
+        <li>Content is the actual data inside an element.</li>
+        <li>Padding adds space inside the element.</li>
+        <li>Border surrounds the padding and content.</li>
+        <li>Margin adds space outside the element.</li>
+        <li>Use <code>box-sizing: border-box;</code> in modern websites.</li>
+        <li>Understanding the Box Model is essential for creating responsive layouts.</li>
+    </ul>
+
+</section>
+<section id="display">
+
+<h2>7. Display Property</h2>
+
+<p>
+The <b>display</b> property determines how an HTML element is displayed on a
+webpage. Every HTML element has a default display value. For example,
+headings and paragraphs are block elements, while links and spans are
+inline elements. By changing the display property, we can control the
+layout and behavior of elements.
+</p>
+
+<h3>Common Display Values</h3>
+
+<ul>
+<li><b>block</b> - Takes the full width and starts on a new line.</li>
+<li><b>inline</b> - Takes only the required width and stays on the same line.</li>
+<li><b>inline-block</b> - Behaves like inline but allows width and height.</li>
+<li><b>none</b> - Completely hides the element from the webpage.</li>
+<li><b>flex</b> - Enables Flexbox layout.</li>
+<li><b>grid</b> - Enables CSS Grid layout.</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>.box{
+    display:inline-block;
+    width:150px;
+    height:100px;
+}
+</code></pre>
+
+<p>
+Choosing the correct display value is important for creating clean,
+responsive, and organized webpage layouts.
+</p>
+
+</section>
+<section id="position">
+
+<h2>8. Position Property</h2>
+
+<p>
+The <b>position</b> property specifies how an HTML element is placed on a
+webpage. It controls the location of an element relative to its normal
+position, parent element, or browser window.
+</p>
+
+<h3>Position Types</h3>
+
+<ul>
+<li><b>static</b> - Default position of every element.</li>
+<li><b>relative</b> - Moves the element relative to its original position.</li>
+<li><b>absolute</b> - Positions the element relative to its nearest positioned parent.</li>
+<li><b>fixed</b> - Stays fixed even when the page is scrolled.</li>
+<li><b>sticky</b> - Behaves like relative until a scroll limit, then becomes fixed.</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>.box{
+    position:absolute;
+    top:50px;
+    left:100px;
+}
+</code></pre>
+
+<p>
+Position is commonly used for navigation bars, popups, badges, floating
+buttons, dropdown menus, and image overlays.
+</p>
+
+</section>
+<section id="flexbox">
+
+<h2>9. Flexbox</h2>
+
+<p>
+Flexbox (Flexible Box Layout) is a one-dimensional layout system used to
+arrange elements in rows or columns. It makes it easy to align, distribute,
+and organize items without using complex CSS.
+</p>
+
+<p>
+Flexbox is widely used for creating responsive navigation bars, card
+layouts, pricing sections, image galleries, and dashboards.
+</p>
+
+<h3>Important Properties</h3>
+
+<ul>
+<li>display:flex;</li>
+<li>flex-direction</li>
+<li>justify-content</li>
+<li>align-items</li>
+<li>gap</li>
+<li>flex-wrap</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>.container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+</code></pre>
+
+<p>
+Flexbox automatically adjusts the spacing between elements, making layouts
+clean, responsive, and easy to maintain.
+</p>
+
+</section>
+<section id="grid">
+
+<h2>10. CSS Grid</h2>
+
+<p>
+CSS Grid is a two-dimensional layout system that allows developers to
+design webpages using rows and columns. It is one of the most powerful
+layout techniques available in modern CSS.
+</p>
+
+<p>
+Grid is commonly used for dashboards, portfolios, image galleries,
+product listings, and responsive website layouts.
+</p>
+
+<h3>Common Grid Properties</h3>
+
+<ul>
+<li>display:grid;</li>
+<li>grid-template-columns</li>
+<li>grid-template-rows</li>
+<li>gap</li>
+<li>grid-column</li>
+<li>grid-row</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>.container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+</code></pre>
+
+<p>
+CSS Grid provides complete control over rows and columns, making it easier
+to build complex and responsive webpage layouts compared to older layout
+techniques.
+</p>
+
+</section>
+<section id="transform">
+
+<h2>11. CSS Transform</h2>
+
+<p>
+The <b>transform</b> property is used to change the position, size, or shape
+of an HTML element without affecting the surrounding elements. It allows
+developers to rotate, move, scale, and skew elements to create interactive
+and attractive user interfaces.
+</p>
+
+<p>
+Transforms are commonly used for buttons, cards, images, icons, and hover
+effects in modern websites.
+</p>
+
+<h3>Common Transform Functions</h3>
+
+<ul>
+<li><b>translate()</b> – Moves an element.</li>
+<li><b>rotate()</b> – Rotates an element.</li>
+<li><b>scale()</b> – Increases or decreases the size.</li>
+<li><b>skew()</b> – Tilts an element.</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>.box:hover{
+    transform:scale(1.1);
+}
+</code></pre>
+
+<p>
+The above example enlarges the element when the mouse pointer is placed over it.
+Transform effects make websites more interactive and visually appealing.
+</p>
+
+</section>
+
+<section id="transition">
+
+<h2>12. CSS Transition</h2>
+
+<p>
+The <b>transition</b> property creates smooth changes between one CSS state
+and another. Instead of changing instantly, the browser animates the change
+over a specified duration.
+</p>
+
+<p>
+Transitions are mainly used for hover effects, buttons, navigation menus,
+cards, and image galleries.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>.btn{
+    background:blue;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:red;
+}
+</code></pre>
+
+<p>
+When the user moves the mouse over the button, the background color changes
+smoothly instead of changing immediately.
+</p>
+
+<h3>Benefits</h3>
+
+<ul>
+<li>Improves user experience.</li>
+<li>Makes websites look modern.</li>
+<li>Easy to implement with a few lines of CSS.</li>
+</ul>
+
+</section>
+<section id="animation">
+
+<h2>13. CSS Animation</h2>
+
+<p>
+CSS Animations allow elements to move, fade, rotate, or change their
+appearance automatically without using JavaScript. Animations make websites
+more engaging and attractive.
+</p>
+
+<p>
+Animations are created using the <b>@keyframes</b> rule along with the
+<b>animation</b> property.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.box{
+    animation:fade 2s;
+}
+</code></pre>
+
+<p>
+The above animation gradually changes the element from invisible to visible
+within 2 seconds.
+</p>
+
+<h3>Uses</h3>
+
+<ul>
+<li>Loading screens</li>
+<li>Text animations</li>
+<li>Image sliders</li>
+<li>Hover effects</li>
+<li>Modern UI components</li>
+</ul>
+
+</section>
+<section id="responsive">
+
+<h2>14. Responsive Design</h2>
+
+<p>
+Responsive Design is the practice of creating websites that automatically
+adjust to different screen sizes such as mobile phones, tablets, laptops,
+and desktop computers.
+</p>
+
+<p>
+Modern websites should provide a good user experience on every device.
+Responsive layouts are usually created using Media Queries, Flexbox, and
+CSS Grid.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+}
+</code></pre>
+
+<p>
+In the above example, when the screen width becomes 768px or smaller,
+the layout changes from a row to a column, making it suitable for mobile
+devices.
+</p>
+
+<h3>Benefits</h3>
+
+<ul>
+<li>Works on all screen sizes.</li>
+<li>Improves user experience.</li>
+<li>Better SEO and accessibility.</li>
+<li>Reduces the need for separate mobile websites.</li>
+</ul>
+
+</section>
+<section id="project">
+
+<h2>15. Mini Project</h2>
+
+<p>
+Now it's time to apply the concepts you have learned in this course.
+Build a simple responsive landing page using HTML and CSS.
+</p>
+
+<h3>Project Requirements</h3>
+
+<ul>
+<li>Create a responsive navigation bar.</li>
+<li>Add a Hero Section with heading and button.</li>
+<li>Create three Feature Cards using Flexbox.</li>
+<li>Add an Image Gallery using CSS Grid.</li>
+<li>Use Hover Effects with Transform and Transition.</li>
+<li>Add a Footer section.</li>
+<li>Make the webpage responsive using Media Queries.</li>
+</ul>
+
+<p>
+This project will help you practice layouts, spacing, colors, Flexbox,
+Grid, animations, and responsive design in a real-world scenario.
+</p>
+
+</section>
+<section id="quiz">
+
+<h2>16. Quick Quiz</h2>
+
+<ol>
+<li>What does CSS stand for?</li>
+<li>Which property changes the background color?</li>
+<li>What is the difference between Margin and Padding?</li>
+<li>Which property is used to create Flexbox?</li>
+<li>Which layout system is two-dimensional?</li>
+<li>What is the purpose of the transform property?</li>
+<li>Which property creates smooth hover effects?</li>
+<li>Which rule is used to create animations?</li>
+<li>What is Responsive Design?</li>
+<li>Why are Media Queries used?</li>
+</ol>
+
+<p><b>Challenge:</b> Build a responsive portfolio homepage using all the concepts covered in this course.</p>
+
+</section>
+
+        </main>
+    </div>
+    <script src="../js/course.js"></script>
+</body>
+</html>
